@@ -1,0 +1,141 @@
+@startuml CAKRA-Content
+
+' Content Diagram (UML Class/Entity Diagram) — Sistem CAKRA.ID
+' Render: VSCode PlantUML extension, IntelliJ, atau plantuml.com
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor #1A4F30
+    ArrowColor #216640
+    HeaderBackgroundColor #E8F4EE
+    FontColor #0A1A0F
+    AttributeFontColor #2D4A38
+}
+skinparam note {
+    BackgroundColor #FEF9EE
+    BorderColor #C9922A
+}
+
+' === ENTITIES ===
+
+entity "users" as users {
+    + **id** : bigint <<PK>>
+    --
+    name : string
+    email : string <<UK>>
+    email_verified_at : datetime
+    password : string (hashed)
+    two_factor_secret : text
+    two_factor_recovery_codes : text
+    two_factor_confirmed_at : datetime
+    --
+    created_at : datetime
+    updated_at : datetime
+}
+
+entity "arsips" as arsips {
+    + **id** : bigint <<PK>>
+    --
+    nomor_arsip : string <<UK>>
+    jenis : string
+    kategori : enum <<Vital|Aktif|Inaktif>>
+    --
+    .. Data Pemohon ..
+    pemohon_nama : string
+    pemohon_nik : string
+    pemohon_telp : string
+    pemohon_alamat : text
+    pemohon_rt : string
+    pemohon_rw : string
+    keperluan : string
+    --
+    .. Pengelolaan ..
+    petugas : string
+    catatan : text
+    --
+    .. Lifecycle (otomatis) ..
+    tanggal_pembuatan : date
+    masa_berlaku : date
+    aktif_until : date
+    inaktif_until : date
+    --
+    .. Berkas ..
+    file_path : string
+    file_name : string
+    file_size : bigint
+    file_mime : string
+    --
+    created_at : datetime
+    updated_at : datetime
+}
+
+entity "petugas" as petugas {
+    + **id** : bigint <<PK>>
+    --
+    nama : string
+    jabatan : string
+    telepon : string
+    email : string
+    aktif : boolean
+    --
+    created_at : datetime
+    updated_at : datetime
+}
+
+entity "password_reset_tokens" as prt {
+    + **email** : string <<PK>>
+    --
+    token : string
+    created_at : datetime
+}
+
+entity "sessions" as sessions {
+    + **id** : string <<PK>>
+    --
+    user_id : bigint <<FK>>
+    ip_address : string
+    user_agent : text
+    payload : text
+    last_activity : integer
+}
+
+' === RELATIONSHIPS ===
+
+users "1" ||--o{ "0..*" sessions : "memiliki sesi"
+users "1" ||--o| "0..1" prt : "request reset"
+petugas "1" }o..o{ "0..*" arsips : "ditangani oleh\n(loose link\nvia nama)"
+
+' === NOTES ===
+
+note right of arsips
+  **Aturan Bisnis Lifecycle:**
+
+  • <b>aktif_until</b> = tanggal_pembuatan + 2 tahun
+  • <b>inaktif_until</b> = tanggal_pembuatan + 5 tahun
+  • Vital: aktif_until = NULL (permanen)
+
+  **Status Lifecycle** (computed di frontend):
+  • today ≤ aktif_until  → <color:green>Aktif</color>
+  • aktif_until < today ≤ inaktif_until → <color:blue>Inaktif</color>
+  • today > inaktif_until → <color:red>Kadaluarsa</color>
+end note
+
+note bottom of petugas
+  Tabel <b>petugas</b> hanya
+  jadi sumber dropdown saat
+  input arsip. Nama disalin
+  sebagai string ke <b>arsips.petugas</b>
+  — tidak ada FK enforcement.
+end note
+
+note bottom of users
+  **Format Nomor Arsip:**
+  ARK/{YYYY}/DS-{NNN}
+
+  contoh: ARK/2026/DS-001
+end note
+
+@enduml

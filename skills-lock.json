@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "pretty-mermaid": {
+      "source": "imxv/pretty-mermaid-skills",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "8fbeb58625ef4f3d50338ca5c77f62b51e75606acb524cb44a7b1d596277fc41"
+    }
+  }
+}

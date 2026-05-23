@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 963.0999999999999 2069.75" width="963.0999999999999" height="2069.75" style="--bg:#1a1b26;--fg:#a9b1d6;--line:#3d59a1;--accent:#7aa2f7;--muted:#565f89;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 30%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="4.8" refX="8" refY="2.4" orient="auto">
+    <polygon points="0 0, 8 2.4, 0 4.8" fill="var(--_arrow)" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="4.8" refX="0" refY="2.4" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.4, 8 4.8" fill="var(--_arrow)" />
+  </marker>
+</defs>
+<rect x="313" y="243.75" width="286.5" height="416" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+<rect x="313" y="243.75" width="286.5" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+<text x="325" y="257.75" dy="0.35em" font-size="12" font-weight="600" fill="var(--_text-sec)">Autentikasi</text>
+<rect x="313" y="643.75" width="286.5" height="486" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+<rect x="313" y="643.75" width="286.5" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+<text x="325" y="657.75" dy="0.35em" font-size="12" font-weight="600" fill="var(--_text-sec)">ManajemenArsip</text>
+<rect x="313" y="1113.75" width="286.5" height="296" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+<rect x="313" y="1113.75" width="286.5" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+<text x="325" y="1127.75" dy="0.35em" font-size="12" font-weight="600" fill="var(--_text-sec)">ManajemenPetugas</text>
+<rect x="313" y="1393.75" width="286.5" height="356" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+<rect x="313" y="1393.75" width="286.5" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+<text x="325" y="1407.75" dy="0.35em" font-size="12" font-weight="600" fill="var(--_text-sec)">StatistikLaporan</text>
+<rect x="313" y="1733.75" width="286.5" height="296" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+<rect x="313" y="1733.75" width="286.5" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+<text x="325" y="1747.75" dy="0.35em" font-size="12" font-weight="600" fill="var(--_text-sec)">ProfilSistem</text>
+<rect x="679.5" y="40" width="243.60000000000002" height="976" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+<rect x="679.5" y="40" width="243.60000000000002" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+<text x="691.5" y="54" dy="0.35em" font-size="12" font-weight="600" fill="var(--_text-sec)">OtomatisasiSistem</text>
+<polyline points="137.64088026786118,1053.9704523976889 233,1053.9704523976889 233,319.75 422.375,319.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="138.5040932278065,1054.0869872945264 233,1054.0869872945264 233,379.75 418.8,379.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="139.5106370668734,1054.2340756167946 233,1054.2340756167946 233,439.75 390.2,439.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="140.69889201084956,1054.4233250052234 233,1054.4233250052234 233,499.75 383.05,499.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="142.12201265684138,1054.672372385277 233,1054.672372385277 233,559.75 404.5,559.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="143.85560374477183,1055.009023969189 233,1055.009023969189 233,619.75 390.2,619.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="148.2472006830596,1056.0283823469067 233,1056.0283823469067 233,729.75 333,729.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="151.68077548424213,1056.996277751317 233,1056.996277751317 233,789.75 375.9,789.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="156.31915831235864,1058.552291919399 233,1058.552291919399 233,849.75 365.175,849.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="162.84589299649042,1061.2565221672037 233,1061.2565221672037 233,909.75 375.9,909.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="172.42240113757614,1066.4466366818033 233,1066.4466366818033 233,969.75 375.9,969.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="186.6680682991755,1077.6045773435746 233,1077.6045773435746 233,1029.75 375.9,1029.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="204.80010977544583,1102.9893850819503 233,1102.9893850819503 233,1089.75 400.925,1089.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="204.80010977544583,1176.5106149180497 233,1176.5106149180497 233,1189.75 390.2,1189.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="186.6680682991755,1201.8954226564254 233,1201.8954226564254 233,1249.75 397.35,1249.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="172.42240113757614,1213.0533633181967 233,1213.0533633181967 233,1309.75 393.775,1309.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="162.84589299649042,1218.2434778327963 233,1218.2434778327963 233,1369.75 368.75,1369.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="153.0666728712045,1222.0692680516197 233,1222.0692680516197 233,1469.75 361.6,1469.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="149.286810942037,1223.194659787741 233,1223.194659787741 233,1529.75 365.175,1529.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="146.4213588016806,1223.9247555000588 233,1223.9247555000588 233,1589.75 365.175,1589.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="144.18182109141412,1224.4235094518422 233,1224.4235094518422 233,1649.75 404.5,1649.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="142.3869150635067,1224.7785594948245 233,1224.7785594948245 233,1709.75 404.5,1709.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="140.07914648060247,1225.1774942911143 233,1225.1774942911143 233,1809.75 400.925,1809.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="138.98732999014717,1225.3439050967834 233,1225.3439050967834 233,1869.75 404.5,1869.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="138.05653586883776,1225.4745383697823 233,1225.4745383697823 233,1929.75 393.775,1929.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="137.25385952763864,1225.5789258074444 233,1225.5789258074444 233,1989.75 361.6,1989.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="519.3367053659206,138.3841660409297 599.5,138.3841660409297 599.5,116 699.5,116" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="521.75,156 801.3,156 801.3,158" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="519.3367053659206,173.6158339590703 599.5,173.6158339590703 599.5,196 801.3,196 801.3,451.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="513.4365458807035,187.93663993337722 599.5,187.93663993337722 599.5,236 801.3,236 801.3,511.75" fill="none" stroke="var(--_line)" stroke-width="0.75" />
+<polyline points="579.5,729.75 599.5,729.75 599.5,719.75 801.3,719.75 801.3,134" fill="none" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline points="579.5,729.75 599.5,729.75 599.5,749.75 801.3,749.75 801.3,487.75" fill="none" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline points="536.6,969.75 801.3,969.75 801.3,194" fill="none" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline points="536.6,789.75 801.3,789.75 801.3,547.75" fill="none" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<circle cx="126.5" cy="1139.75" r="86.5" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<circle cx="456.25" cy="156" r="65.5" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="422.375" y="301.75" width="67.75" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="418.8" y="361.75" width="74.9" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="390.2" y="421.75" width="132.10000000000002" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="383.05" y="481.75" width="146.4" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="404.5" y="541.75" width="103.5" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="390.2" y="601.75" width="132.10000000000002" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="333" y="711.75" width="246.50000000000003" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="375.9" y="771.75" width="160.70000000000002" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="365.175" y="831.75" width="182.15" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="375.9" y="891.75" width="160.70000000000002" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="375.9" y="951.75" width="160.70000000000002" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="375.9" y="1011.75" width="160.70000000000002" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="400.925" y="1071.75" width="110.65" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="390.2" y="1171.75" width="132.10000000000002" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="397.35" y="1231.75" width="117.80000000000001" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="393.775" y="1291.75" width="124.95" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="368.75" y="1351.75" width="175" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="361.6" y="1451.75" width="189.3" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="365.175" y="1511.75" width="182.15" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="365.175" y="1571.75" width="182.15" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="404.5" y="1631.75" width="103.5" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="404.5" y="1691.75" width="103.5" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="400.925" y="1791.75" width="110.65" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="404.5" y="1851.75" width="103.5" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="393.775" y="1911.75" width="124.95" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="361.6" y="1971.75" width="189.3" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="699.5" y="98" width="203.60000000000002" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="710.2249999999999" y="158" width="182.15" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="713.8" y="451.75" width="175" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="703.0749999999999" y="511.75" width="196.45000000000002" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<text x="126.5" y="1139.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Admin Petugas Desa</text>
+<text x="456.25" y="156" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Sistem CAKRA</text>
+<text x="456.25" y="319.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Login</text>
+<text x="456.25" y="379.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Logout</text>
+<text x="456.25" y="439.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Reset Password</text>
+<text x="456.25" y="499.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Verifikasi Email</text>
+<text x="456.25" y="559.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Kelola 2FA</text>
+<text x="456.25" y="619.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Ganti Password</text>
+<text x="456.25" y="729.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Tambah Arsip dan Upload Berkas</text>
+<text x="456.25" y="789.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Lihat Daftar Arsip</text>
+<text x="456.25" y="849.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Cari dan Filter Arsip</text>
+<text x="456.25" y="909.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Sortir Kolom Tabel</text>
+<text x="456.25" y="969.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Lihat Detail Arsip</text>
+<text x="456.25" y="1029.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Unduh Berkas Arsip</text>
+<text x="456.25" y="1089.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Hapus Arsip</text>
+<text x="456.25" y="1189.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Tambah Petugas</text>
+<text x="456.25" y="1249.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Edit Petugas</text>
+<text x="456.25" y="1309.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Hapus Petugas</text>
+<text x="456.25" y="1369.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Lihat Daftar Petugas</text>
+<text x="456.25" y="1469.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Lihat Dasbor Statistik</text>
+<text x="456.25" y="1529.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Lihat Laporan Tahunan</text>
+<text x="456.25" y="1589.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Pilih Bulan Top Surat</text>
+<text x="456.25" y="1649.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Export CSV</text>
+<text x="456.25" y="1709.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Export PDF</text>
+<text x="456.25" y="1809.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Edit Profil</text>
+<text x="456.25" y="1869.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Hapus Akun</text>
+<text x="456.25" y="1929.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Ubah Tampilan</text>
+<text x="456.25" y="1989.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Lihat Panduan Kategori</text>
+<text x="801.3" y="116" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Hitung Tanggal Lifecycle</text>
+<text x="801.3" y="176" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Auto Promote Kategori</text>
+<text x="801.3" y="469.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Generate Nomor Arsip</text>
+<text x="801.3" y="529.75" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Hitung Status Lifecycle</text>
+</svg>

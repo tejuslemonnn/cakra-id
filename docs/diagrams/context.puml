@@ -1,0 +1,100 @@
+@startuml CAKRA-Context
+
+' Context Diagram (DFD Level 0) — Sistem CAKRA.ID
+'
+' Mengikuti metodologi 7 langkah dari Praktikum Context Diagram:
+'   1. Define the System          → CAKRA.ID di pusat (lingkaran)
+'   2. Identify External Entities → Petugas Desa, Pemohon, Pimpinan
+'   3. View the Data Flows        → input/output dengan label
+'   4. Sketch the Diagram         → sistem di tengah, entitas di sekeliling
+'   5. Label the Components       → semua flow diberi keterangan
+'   6. Review and Verify          → divalidasi dengan use case + ERD
+'   7. Maintain Stage             → file ini diupdate kalau scope berubah
+
+title Context Diagram — Sistem CAKRA.ID
+
+skinparam shadowing false
+skinparam linetype polyline
+skinparam ranksep 80
+skinparam nodesep 100
+skinparam defaultFontSize 12
+
+skinparam rectangle {
+    BackgroundColor #FEF9EE
+    BorderColor #C9922A
+    BorderThickness 1.5
+    FontStyle bold
+    FontColor #1A4F30
+}
+skinparam circle {
+    BackgroundColor #E8F4EE
+    BorderColor #1A4F30
+    BorderThickness 2
+    FontColor #0A1A0F
+    FontStyle bold
+}
+skinparam arrow {
+    Color #216640
+    Thickness 1.2
+    FontColor #2D4A38
+    FontSize 11
+}
+
+' ============================================================
+' STEP 1 — SYSTEM (di pusat)
+' ============================================================
+circle "  Sistem  \n  CAKRA.ID  \n(Kearsipan Dinamis\n Desa Ceweng)" as Sistem
+
+' ============================================================
+' STEP 2 — EXTERNAL ENTITIES (di sekeliling)
+' Posisi diatur left-right via together blocks
+' ============================================================
+rectangle "Petugas Desa\n(Admin)" as Petugas
+rectangle "Pemohon\n(Warga Desa)" as Pemohon
+rectangle "Pimpinan\n(Kepala Desa)" as Pimpinan
+
+' ============================================================
+' STEP 3, 4, 5 — DATA FLOWS dengan label deskriptif
+' ============================================================
+
+' --- Petugas Desa ↔ Sistem (BIDIRECTIONAL) ---
+' Input dari Petugas
+Petugas -[#216640]-> Sistem : Kredensial login,\ndata arsip & berkas,\ndata petugas,\npermintaan laporan
+' Output ke Petugas
+Sistem -[#216640]-> Petugas : Sesi terotentikasi,\ndaftar & detail arsip,\nstatistik dashboard,\nnotifikasi sistem
+
+' --- Pemohon (Warga) ↔ Sistem (data subject) ---
+' Input: data pribadi disalin Petugas ke sistem
+Pemohon -[#c9922a]-> Sistem : Data identitas,\nkeperluan,\nberkas pendukung
+' Output: dokumen hasil cetak diserahkan kembali
+Sistem -[#c9922a]-> Pemohon : Dokumen / surat\nyang dihasilkan
+
+' --- Pimpinan ↔ Sistem (read-only stakeholder) ---
+Pimpinan -[#1a6fa8]-> Sistem : Permintaan akses\nlaporan periodik
+Sistem -[#1a6fa8]-> Pimpinan : Laporan CSV / PDF,\nstatistik tahunan,\ntren arsip
+
+' ============================================================
+' NOTES — penjelasan tambahan
+' ============================================================
+note bottom of Pemohon
+  Pemohon tidak login langsung ke
+  sistem. Data identitas & keperluan
+  mereka di-input oleh Petugas Desa
+  ke dalam record arsip.
+end note
+
+note top of Pimpinan
+  Pimpinan (Kepala Desa)
+  mengakses sistem untuk
+  konsumsi laporan saja
+  — read-only stakeholder.
+end note
+
+legend right
+  | Warna | Tipe Aktor |
+  | <#216640> | Pengguna utama (Petugas) |
+  | <#c9922a> | Sumber & penerima data (Pemohon) |
+  | <#1a6fa8> | Konsumen laporan (Pimpinan) |
+end legend
+
+@enduml

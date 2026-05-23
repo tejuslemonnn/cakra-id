@@ -1,0 +1,88 @@
+graph LR
+    Admin((Admin Petugas Desa))
+    System((Sistem CAKRA))
+
+    subgraph Autentikasi
+        UC1[Login]
+        UC2[Logout]
+        UC3[Reset Password]
+        UC4[Verifikasi Email]
+        UC5[Kelola 2FA]
+        UC6[Ganti Password]
+    end
+
+    subgraph ManajemenArsip
+        UC7[Tambah Arsip dan Upload Berkas]
+        UC8[Lihat Daftar Arsip]
+        UC9[Cari dan Filter Arsip]
+        UC10[Sortir Kolom Tabel]
+        UC11[Lihat Detail Arsip]
+        UC12[Unduh Berkas Arsip]
+        UC13[Hapus Arsip]
+    end
+
+    subgraph ManajemenPetugas
+        UC14[Tambah Petugas]
+        UC15[Edit Petugas]
+        UC16[Hapus Petugas]
+        UC17[Lihat Daftar Petugas]
+    end
+
+    subgraph StatistikLaporan
+        UC18[Lihat Dasbor Statistik]
+        UC19[Lihat Laporan Tahunan]
+        UC20[Pilih Bulan Top Surat]
+        UC21[Export CSV]
+        UC22[Export PDF]
+    end
+
+    subgraph ProfilSistem
+        UC23[Edit Profil]
+        UC24[Hapus Akun]
+        UC25[Ubah Tampilan]
+        UC26[Lihat Panduan Kategori]
+    end
+
+    subgraph OtomatisasiSistem
+        UC27[Hitung Tanggal Lifecycle]
+        UC28[Auto Promote Kategori]
+        UC29[Generate Nomor Arsip]
+        UC30[Hitung Status Lifecycle]
+    end
+
+    Admin --- UC1
+    Admin --- UC2
+    Admin --- UC3
+    Admin --- UC4
+    Admin --- UC5
+    Admin --- UC6
+    Admin --- UC7
+    Admin --- UC8
+    Admin --- UC9
+    Admin --- UC10
+    Admin --- UC11
+    Admin --- UC12
+    Admin --- UC13
+    Admin --- UC14
+    Admin --- UC15
+    Admin --- UC16
+    Admin --- UC17
+    Admin --- UC18
+    Admin --- UC19
+    Admin --- UC20
+    Admin --- UC21
+    Admin --- UC22
+    Admin --- UC23
+    Admin --- UC24
+    Admin --- UC25
+    Admin --- UC26
+
+    System --- UC27
+    System --- UC28
+    System --- UC29
+    System --- UC30
+
+    UC7 -.-> UC27
+    UC7 -.-> UC29
+    UC11 -.-> UC28
+    UC8 -.-> UC30

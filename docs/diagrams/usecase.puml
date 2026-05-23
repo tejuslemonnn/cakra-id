@@ -1,0 +1,138 @@
+@startuml CAKRA-Usecase
+
+' Use Case Diagram — Sistem CAKRA.ID
+' Mengikuti metodologi:
+'   1. Pendefinisian Aktor
+'   2. Pendefinisian Use Case (kata kerja di awal)
+'   3. Menggambarkan Use Case Diagram
+'   4. Pembuatan Skenario (di file docs/use-case-scenarios.md)
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam usecase {
+    BackgroundColor #E8F4EE
+    BorderColor #1A4F30
+    ArrowColor #216640
+}
+skinparam actor {
+    BackgroundColor #FEF9EE
+    BorderColor #C9922A
+}
+
+' ============================================================
+' TAHAP 1 — PENDEFINISIAN AKTOR
+' ============================================================
+actor "Admin\n(Petugas Desa)" as Admin
+actor "Sistem\nCAKRA.ID" as Sistem << system >>
+
+' ============================================================
+' TAHAP 2 & 3 — PENDEFINISIAN USE CASE & PENGGAMBARAN
+' Use case diawali kata kerja (Me-, Meng-, Menambah, dsb.)
+' ============================================================
+rectangle "Sistem CAKRA.ID" {
+
+    package "Autentikasi" {
+        usecase "Login" as UC01
+        usecase "Logout" as UC02
+    }
+
+    package "Manajemen Arsip" {
+        usecase "Menambah Arsip" as UC03
+        usecase "Mengunggah\nBerkas Arsip" as UC04
+        usecase "Melihat\nDaftar Arsip" as UC05
+        usecase "Mencari Arsip" as UC06
+        usecase "Menyaring Arsip" as UC07
+        usecase "Mengurutkan\nTabel Arsip" as UC08
+        usecase "Melihat\nDetail Arsip" as UC09
+        usecase "Mengunduh\nBerkas Arsip" as UC10
+        usecase "Menghapus Arsip" as UC11
+    }
+
+    package "Manajemen Petugas" {
+        usecase "Menambah Petugas" as UC12
+        usecase "Mengubah Petugas" as UC13
+        usecase "Menghapus Petugas" as UC14
+        usecase "Melihat\nDaftar Petugas" as UC15
+    }
+
+    package "Statistik & Laporan" {
+        usecase "Melihat\nDasbor Statistik" as UC16
+        usecase "Melihat\nLaporan Tahunan" as UC17
+        usecase "Memilih Bulan\nuntuk Top Surat" as UC18
+        usecase "Mengekspor\nLaporan CSV" as UC19
+        usecase "Mengekspor\nLaporan PDF" as UC20
+    }
+
+    package "Profil & Pengaturan" {
+        usecase "Mengubah Profil" as UC21
+        usecase "Menghapus Akun" as UC22
+        usecase "Mengubah Tampilan" as UC23
+        usecase "Melihat\nPanduan Kategori" as UC24
+    }
+
+    package "Otomatisasi Sistem" {
+        usecase "Menghitung\nTanggal Lifecycle" as UC25
+        usecase "Mempromosikan\nKategori Otomatis" as UC26
+        usecase "Menghasilkan\nNomor Arsip" as UC27
+        usecase "Menghitung\nStatus Lifecycle" as UC28
+    }
+}
+
+' ============================================================
+' ASOSIASI — ADMIN
+' ============================================================
+Admin --> UC01
+Admin --> UC02
+
+Admin --> UC03
+Admin --> UC05
+Admin --> UC09
+Admin --> UC10
+Admin --> UC11
+
+Admin --> UC12
+Admin --> UC13
+Admin --> UC14
+Admin --> UC15
+
+Admin --> UC16
+Admin --> UC17
+
+Admin --> UC21
+Admin --> UC22
+Admin --> UC23
+Admin --> UC24
+
+' ============================================================
+' ASOSIASI — SISTEM (untuk task otomatis)
+' ============================================================
+Sistem --> UC25
+Sistem --> UC26
+Sistem --> UC27
+Sistem --> UC28
+
+' ============================================================
+' RELASI <<include>>
+' Arah panah → use case yang DIBUTUHKAN (selalu dipanggil)
+' ============================================================
+UC03 ..> UC27 : <<include>>
+UC03 ..> UC25 : <<include>>
+UC09 ..> UC26 : <<include>>
+UC05 ..> UC28 : <<include>>
+
+' ============================================================
+' RELASI <<extend>>
+' Arah panah → use case INDUK (yang ditambahkan, opsional)
+' ============================================================
+UC04 ..> UC03 : <<extend>>\n(opsional)
+
+UC06 ..> UC05 : <<extend>>
+UC07 ..> UC05 : <<extend>>
+UC08 ..> UC05 : <<extend>>
+
+UC18 ..> UC17 : <<extend>>
+UC19 ..> UC17 : <<extend>>
+UC20 ..> UC17 : <<extend>>
+
+@enduml

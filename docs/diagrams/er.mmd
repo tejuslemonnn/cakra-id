@@ -1,0 +1,68 @@
+erDiagram
+    USERS ||--o{ SESSIONS : memiliki
+    USERS ||--o| PASSWORD_RESET_TOKENS : reset
+
+    USERS {
+        bigint id PK
+        string name
+        string email UK
+        datetime email_verified_at
+        string password
+        text two_factor_secret
+        text two_factor_recovery_codes
+        datetime two_factor_confirmed_at
+        datetime created_at
+        datetime updated_at
+    }
+
+    ARSIPS {
+        bigint id PK
+        string nomor_arsip UK
+        string jenis
+        string kategori
+        string pemohon_nama
+        string pemohon_nik
+        string pemohon_telp
+        text pemohon_alamat
+        string pemohon_rt
+        string pemohon_rw
+        string keperluan
+        string petugas
+        text catatan
+        date tanggal_pembuatan
+        date masa_berlaku
+        date aktif_until
+        date inaktif_until
+        string file_path
+        string file_name
+        bigint file_size
+        string file_mime
+        datetime created_at
+        datetime updated_at
+    }
+
+    PETUGAS {
+        bigint id PK
+        string nama
+        string jabatan
+        string telepon
+        string email
+        boolean aktif
+        datetime created_at
+        datetime updated_at
+    }
+
+    PASSWORD_RESET_TOKENS {
+        string email PK
+        string token
+        datetime created_at
+    }
+
+    SESSIONS {
+        string id PK
+        bigint user_id FK
+        string ip_address
+        text user_agent
+        text payload
+        integer last_activity
+    }

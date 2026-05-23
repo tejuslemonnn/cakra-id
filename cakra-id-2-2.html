@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAKRA.ID — Ceweng Arsip Kelola Rapi dan Amanah</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --green-900:#0a2414;--green-800:#0f3520;--green-700:#1a4f30;
+    --green-600:#216640;--green-500:#2a8050;--green-400:#36a068;
+    --green-200:#a8ddc0;--green-100:#d4f0e2;--green-50:#eef9f3;
+    --gold:#c9922a;--gold-light:#f5d98a;--gold-pale:#fef9ee;
+    --ink:#0a1a0f;--ink-2:#2d4a38;--ink-3:#5a7a65;
+    --surface:#f7fbf9;--white:#ffffff;
+    --border:#d6e8dc;--border-light:#eaf4ee;
+    --danger:#c0392b;--warning:#d68910;--info:#1a6fa8;
+    --r-sm:6px;--r-md:10px;--r-lg:16px;--r-xl:24px;
+    --shadow-sm:0 1px 3px rgba(10,36,20,.08);
+    --shadow-md:0 4px 16px rgba(10,36,20,.10);
+    --shadow-lg:0 8px 32px rgba(10,36,20,.13);
+    --sidebar-w:240px;
+    --header-h:60px;
+    --font:'Plus Jakarta Sans',sans-serif;
+    --serif:'Instrument Serif',serif;
+    --anim:.2s ease;
+  }
+  body{font-family:var(--font);background:var(--surface);color:var(--ink);font-size:14px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+
+  /* ── LOGIN ─────────────────────────────── */
+  #login-screen{
+    display:flex;min-height:100vh;
+    background:linear-gradient(135deg,var(--green-900) 0%,var(--green-700) 60%,var(--green-500) 100%);
+    align-items:center;justify-content:center;
+    position:fixed;inset:0;z-index:999;transition:opacity .5s ease;
+  }
+  #login-screen.hidden{opacity:0;pointer-events:none}
+  .login-card{
+    background:var(--white);border-radius:var(--r-xl);padding:48px 44px;
+    width:100%;max-width:420px;box-shadow:var(--shadow-lg);
+    position:relative;overflow:hidden;
+  }
+  .login-card::before{
+    content:'';position:absolute;top:-60px;right:-60px;
+    width:180px;height:180px;border-radius:50%;
+    background:var(--green-50);opacity:.7;
+  }
+  .login-logo{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .login-logo .mark{
+    width:44px;height:44px;border-radius:var(--r-md);
+    background:var(--green-700);display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .login-logo .mark svg{width:26px;height:26px;fill:none;stroke:white;stroke-width:2}
+  .login-logo .name{
+    font-family:var(--serif);font-size:24px;color:var(--green-800);font-style:italic;
+  }
+  .login-tagline{font-size:12px;color:var(--ink-3);margin-bottom:36px;padding-left:56px;margin-top:-4px}
+  .form-group{margin-bottom:18px}
+  .form-group label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:6px;letter-spacing:.3px;text-transform:uppercase}
+  .form-group input{
+    width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--r-md);
+    font-family:var(--font);font-size:14px;color:var(--ink);background:var(--surface);
+    transition:border-color var(--anim),box-shadow var(--anim);outline:none;
+  }
+  .form-group input:focus{border-color:var(--green-400);box-shadow:0 0 0 3px var(--green-100)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:11px 20px;border-radius:var(--r-md);font-family:var(--font);
+    font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all var(--anim);
+    text-decoration:none;
+  }
+  .btn-primary{background:var(--green-700);color:white;width:100%;margin-top:8px}
+  .btn-primary:hover{background:var(--green-600);box-shadow:var(--shadow-md)}
+  .btn-primary:active{transform:scale(.98)}
+  .login-hint{font-size:12px;color:var(--ink-3);text-align:center;margin-top:16px}
+  .login-deco{
+    display:flex;gap:6px;margin-bottom:28px;
+  }
+  .deco-dot{width:8px;height:8px;border-radius:50%;background:var(--green-200)}
+  .deco-dot:nth-child(2){background:var(--gold-light)}
+  .deco-dot:nth-child(3){background:var(--green-400)}
+
+  /* ── APP LAYOUT ────────────────────────── */
+  #app{display:flex;min-height:100vh}
+
+  /* ── SIDEBAR ───────────────────────────── */
+  .sidebar{
+    width:var(--sidebar-w);background:var(--green-900);
+    display:flex;flex-direction:column;
+    position:fixed;left:0;top:0;bottom:0;z-index:100;
+    transition:transform var(--anim);
+  }
+  .sidebar-logo{
+    padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .sidebar-logo .s-mark{
+    display:flex;align-items:center;gap:10px;text-decoration:none;
+  }
+  .s-badge{
+    width:36px;height:36px;background:var(--green-600);border-radius:var(--r-sm);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .s-badge svg{width:20px;height:20px;fill:none;stroke:#a8ddc0;stroke-width:2}
+  .s-name{
+    font-family:var(--serif);font-size:19px;color:white;font-style:italic;line-height:1.2;
+  }
+  .s-tagline{font-size:9px;color:var(--green-200);letter-spacing:.5px;margin-top:1px;text-transform:uppercase}
+
+  .sidebar-section{padding:8px 12px;margin-top:4px}
+  .sidebar-section-label{
+    font-size:9px;letter-spacing:1.2px;color:rgba(255,255,255,.35);
+    text-transform:uppercase;padding:8px 8px 4px;font-weight:600;
+  }
+  .nav-item{
+    display:flex;align-items:center;gap:10px;
+    padding:9px 10px;border-radius:var(--r-sm);
+    color:rgba(255,255,255,.65);font-size:13px;font-weight:500;
+    cursor:pointer;transition:all var(--anim);margin-bottom:2px;
+    text-decoration:none;
+  }
+  .nav-item svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;flex-shrink:0}
+  .nav-item:hover{background:rgba(255,255,255,.08);color:rgba(255,255,255,.9)}
+  .nav-item.active{background:var(--green-600);color:white}
+  .nav-item .badge-count{
+    margin-left:auto;background:var(--gold);color:var(--gold-pale);
+    font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;
+  }
+  .sidebar-footer{
+    margin-top:auto;padding:16px 12px;border-top:1px solid rgba(255,255,255,.08);
+  }
+  .user-info{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-sm);cursor:pointer;transition:background var(--anim)}
+  .user-info:hover{background:rgba(255,255,255,.06)}
+  .user-avatar{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--green-500);display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:700;color:white;flex-shrink:0;
+  }
+  .user-name{font-size:13px;font-weight:600;color:white;line-height:1.2}
+  .user-role{font-size:11px;color:var(--green-200)}
+  .user-info .icon-out{margin-left:auto;color:rgba(255,255,255,.4);cursor:pointer}
+  .user-info .icon-out svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+
+  /* ── MAIN ──────────────────────────────── */
+  .main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh}
+
+  /* ── TOPBAR ────────────────────────────── */
+  .topbar{
+    height:var(--header-h);background:var(--white);border-bottom:1px solid var(--border);
+    display:flex;align-items:center;padding:0 28px;gap:16px;
+    position:sticky;top:0;z-index:50;
+  }
+  .topbar-title{font-size:16px;font-weight:700;color:var(--ink);margin-right:auto}
+  .topbar-title span{color:var(--ink-3);font-weight:400;font-size:13px;margin-left:8px}
+  .search-bar{
+    display:flex;align-items:center;gap:8px;
+    background:var(--surface);border:1.5px solid var(--border);
+    border-radius:var(--r-md);padding:7px 14px;width:260px;
+    transition:border-color var(--anim),box-shadow var(--anim);
+  }
+  .search-bar:focus-within{border-color:var(--green-400);box-shadow:0 0 0 3px var(--green-100)}
+  .search-bar svg{width:15px;height:15px;stroke:var(--ink-3);fill:none;stroke-width:2;flex-shrink:0}
+  .search-bar input{border:none;background:none;outline:none;font-family:var(--font);font-size:13px;color:var(--ink);width:100%}
+  .search-bar input::placeholder{color:var(--ink-3)}
+  .topbar-icon{
+    width:36px;height:36px;border-radius:var(--r-sm);border:1.5px solid var(--border);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:all var(--anim);background:var(--white);position:relative;
+  }
+  .topbar-icon:hover{background:var(--surface);border-color:var(--green-200)}
+  .topbar-icon svg{width:17px;height:17px;fill:none;stroke:var(--ink-2);stroke-width:1.8}
+  .notif-dot{
+    position:absolute;top:7px;right:7px;width:7px;height:7px;
+    border-radius:50%;background:var(--gold);border:2px solid white;
+  }
+  .date-badge{
+    background:var(--green-50);border:1px solid var(--green-100);
+    color:var(--green-700);font-size:11px;font-weight:600;
+    padding:5px 10px;border-radius:var(--r-sm);
+  }
+
+  /* ── CONTENT ───────────────────────────── */
+  .content{flex:1;padding:28px;overflow-y:auto}
+  .page{display:none}.page.active{display:block}
+  .page-enter{animation:fadeUp .3s ease forwards}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ── CARDS ─────────────────────────────── */
+  .card{background:var(--white);border-radius:var(--r-lg);border:1px solid var(--border);padding:24px}
+  .card-sm{background:var(--white);border-radius:var(--r-md);border:1px solid var(--border);padding:16px 20px}
+
+  /* ── STAT CARDS ────────────────────────── */
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+  .stat-card{
+    background:var(--white);border-radius:var(--r-lg);border:1px solid var(--border);
+    padding:20px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;
+    transition:box-shadow var(--anim),transform var(--anim);cursor:default;
+  }
+  .stat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+  .stat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:0 0 var(--r-lg) var(--r-lg)}
+  .stat-card.c-green::after{background:var(--green-400)}
+  .stat-card.c-gold::after{background:var(--gold)}
+  .stat-card.c-blue::after{background:var(--info)}
+  .stat-card.c-red::after{background:var(--danger)}
+  .stat-icon{width:38px;height:38px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+  .stat-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+  .stat-icon.c-green{background:var(--green-50);color:var(--green-600)}
+  .stat-icon.c-gold{background:var(--gold-pale);color:var(--gold)}
+  .stat-icon.c-blue{background:#e8f2fb;color:var(--info)}
+  .stat-icon.c-red{background:#fdecea;color:var(--danger)}
+  .stat-num{font-size:28px;font-weight:700;color:var(--ink);line-height:1}
+  .stat-label{font-size:12px;color:var(--ink-3);font-weight:500}
+  .stat-trend{font-size:11px;font-weight:600;margin-top:2px}
+  .stat-trend.up{color:var(--green-500)}.stat-trend.warn{color:var(--warning)}
+
+  /* ── SECTION HEADER ────────────────────── */
+  .sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .sec-title{font-size:15px;font-weight:700;color:var(--ink)}
+  .sec-sub{font-size:12px;color:var(--ink-3);margin-top:1px}
+  .btn-sm{
+    padding:7px 14px;font-size:12px;font-weight:600;border-radius:var(--r-sm);
+    cursor:pointer;border:none;transition:all var(--anim);display:inline-flex;align-items:center;gap:6px;
+  }
+  .btn-outline{background:none;border:1.5px solid var(--border);color:var(--ink-2)}
+  .btn-outline:hover{border-color:var(--green-300);background:var(--green-50);color:var(--green-700)}
+  .btn-green{background:var(--green-700);color:white;border:1.5px solid transparent}
+  .btn-green:hover{background:var(--green-600);box-shadow:var(--shadow-sm)}
+  .btn-green:active{transform:scale(.97)}
+  .btn-gold{background:var(--gold);color:white;border:1.5px solid transparent}
+  .btn-gold:hover{background:#b8831e;box-shadow:var(--shadow-sm)}
+  .btn-danger{background:var(--danger);color:white;border:1.5px solid transparent}
+  .btn-danger:hover{background:#a93226}
+
+  /* ── TABLE ─────────────────────────────── */
+  .table-wrap{overflow-x:auto;border-radius:var(--r-lg);border:1px solid var(--border)}
+  table{width:100%;border-collapse:collapse;background:var(--white)}
+  thead{background:var(--surface)}
+  th{padding:11px 16px;text-align:left;font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.5px;text-transform:uppercase;border-bottom:1px solid var(--border)}
+  td{padding:13px 16px;font-size:13px;color:var(--ink-2);border-bottom:1px solid var(--border-light)}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:var(--green-50)}
+  td.bold{font-weight:600;color:var(--ink)}
+
+  /* ── STATUS BADGES ─────────────────────── */
+  .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600}
+  .badge::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0}
+  .badge-green{background:var(--green-50);color:var(--green-700)}.badge-green::before{background:var(--green-500)}
+  .badge-gold{background:var(--gold-pale);color:#8a6010}.badge-gold::before{background:var(--gold)}
+  .badge-blue{background:#e8f2fb;color:#134d7a}.badge-blue::before{background:var(--info)}
+  .badge-red{background:#fdecea;color:#8b1e1e}.badge-red::before{background:var(--danger)}
+  .badge-gray{background:var(--surface);color:var(--ink-3)}.badge-gray::before{background:#aaa}
+
+  /* ── CATEGORY TAGS ─────────────────────── */
+  .cat-tag{
+    display:inline-flex;align-items:center;padding:2px 9px;border-radius:99px;
+    font-size:11px;font-weight:600;
+  }
+  .cat-vital{background:#fdecea;color:#8b1e1e}
+  .cat-aktif{background:var(--green-50);color:var(--green-700)}
+  .cat-inaktif{background:#e8f2fb;color:#134d7a}
+
+  /* ── GRID 2 COL ────────────────────────── */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+
+  /* ── FORM ──────────────────────────────── */
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+  .form-row.full{grid-template-columns:1fr}
+  .field-label{font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:6px;letter-spacing:.2px;display:block;text-transform:uppercase}
+  .field-input{
+    width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--r-md);
+    font-family:var(--font);font-size:13px;color:var(--ink);background:var(--white);
+    transition:border-color var(--anim),box-shadow var(--anim);outline:none;
+  }
+  .field-input:focus{border-color:var(--green-400);box-shadow:0 0 0 3px var(--green-100)}
+  select.field-input{cursor:pointer;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235a7a65' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+  textarea.field-input{resize:vertical;min-height:90px}
+  .upload-zone{
+    border:2px dashed var(--border);border-radius:var(--r-lg);padding:32px;
+    text-align:center;cursor:pointer;transition:all var(--anim);background:var(--surface);
+  }
+  .upload-zone:hover{border-color:var(--green-300);background:var(--green-50)}
+  .upload-icon{width:44px;height:44px;border-radius:50%;background:var(--green-50);margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+  .upload-icon svg{width:22px;height:22px;fill:none;stroke:var(--green-500);stroke-width:2}
+  .upload-text{font-size:13px;color:var(--ink-2);font-weight:500}
+  .upload-hint{font-size:11px;color:var(--ink-3);margin-top:4px}
+  .form-actions{display:flex;align-items:center;gap:12px;padding-top:8px;border-top:1px solid var(--border);margin-top:8px}
+
+  /* ── ACTIVITY FEED ─────────────────────── */
+  .activity-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-light)}
+  .activity-item:last-child{border-bottom:none}
+  .act-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .act-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+  .act-icon.add{background:var(--green-50);color:var(--green-600)}
+  .act-icon.edit{background:var(--gold-pale);color:var(--gold)}
+  .act-icon.del{background:#fdecea;color:var(--danger)}
+  .act-icon.view{background:#e8f2fb;color:var(--info)}
+  .act-text{font-size:12px;color:var(--ink-2);line-height:1.5}
+  .act-text strong{font-weight:600;color:var(--ink)}
+  .act-time{font-size:11px;color:var(--ink-3);margin-top:2px}
+
+  /* ── DETAIL VIEW ───────────────────────── */
+  .detail-header{
+    background:var(--green-900);border-radius:var(--r-lg);padding:28px;
+    color:white;margin-bottom:20px;position:relative;overflow:hidden;
+  }
+  .detail-header::after{
+    content:'';position:absolute;right:-40px;top:-40px;
+    width:180px;height:180px;border-radius:50%;
+    background:rgba(255,255,255,.04);
+  }
+  .detail-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:99px;padding:4px 12px;font-size:11px;margin-bottom:12px;color:var(--green-100)}
+  .detail-title{font-family:var(--serif);font-size:26px;font-style:italic;margin-bottom:8px;line-height:1.3}
+  .detail-meta{display:flex;gap:20px;flex-wrap:wrap}
+  .detail-meta span{font-size:12px;color:var(--green-200);display:flex;align-items:center;gap:5px}
+  .detail-meta svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
+  .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+  .info-box{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);padding:16px}
+  .info-key{font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.4px;font-weight:600;margin-bottom:4px}
+  .info-val{font-size:14px;font-weight:600;color:var(--ink)}
+  .doc-preview{
+    background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);
+    padding:24px;display:flex;align-items:center;gap:20px;
+  }
+  .doc-icon{width:56px;height:70px;background:var(--green-50);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--green-100);position:relative}
+  .doc-icon svg{width:30px;height:30px;fill:none;stroke:var(--green-500);stroke-width:1.5}
+  .doc-icon .doc-ext{position:absolute;bottom:-1px;right:-1px;background:var(--green-600);color:white;font-size:8px;font-weight:700;padding:1px 5px;border-radius:3px 0 var(--r-sm) 0}
+  .doc-name{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px}
+  .doc-size{font-size:12px;color:var(--ink-3)}
+  .doc-btns{display:flex;gap:8px;margin-top:10px}
+
+  /* ── EMPTY STATE ───────────────────────── */
+  .empty-state{text-align:center;padding:60px 20px}
+  .empty-icon{width:60px;height:60px;border-radius:50%;background:var(--surface);border:1.5px solid var(--border);margin:0 auto 16px;display:flex;align-items:center;justify-content:center}
+  .empty-icon svg{width:28px;height:28px;fill:none;stroke:var(--ink-3);stroke-width:1.5}
+  .empty-text{font-size:14px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+  .empty-sub{font-size:12px;color:var(--ink-3)}
+
+  /* ── SEARCH & FILTER ───────────────────── */
+  .filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .filter-input{
+    display:flex;align-items:center;gap:8px;
+    background:var(--white);border:1.5px solid var(--border);
+    border-radius:var(--r-md);padding:8px 14px;flex:1;min-width:200px;
+    transition:border-color var(--anim),box-shadow var(--anim);
+  }
+  .filter-input:focus-within{border-color:var(--green-400);box-shadow:0 0 0 3px var(--green-100)}
+  .filter-input svg{width:15px;height:15px;stroke:var(--ink-3);fill:none;stroke-width:2;flex-shrink:0}
+  .filter-input input{border:none;background:none;outline:none;font-family:var(--font);font-size:13px;color:var(--ink);width:100%}
+  .filter-select{
+    background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-md);
+    padding:8px 34px 8px 14px;font-family:var(--font);font-size:13px;color:var(--ink);
+    outline:none;cursor:pointer;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235a7a65' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center;
+    transition:border-color var(--anim);
+  }
+  .filter-select:focus{border-color:var(--green-400);box-shadow:0 0 0 3px var(--green-100)}
+
+  /* ── KATEGORI CARDS ────────────────────── */
+  .kat-card{
+    background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);
+    padding:20px;display:flex;flex-direction:column;gap:12px;
+    transition:box-shadow var(--anim),transform var(--anim);cursor:pointer;
+  }
+  .kat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+  .kat-head{display:flex;align-items:center;gap:12px}
+  .kat-icon{width:42px;height:42px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .kat-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+  .kat-name{font-size:14px;font-weight:700;color:var(--ink)}
+  .kat-num{font-size:11px;color:var(--ink-3)}
+  .kat-bar{height:4px;border-radius:99px;background:var(--border)}
+  .kat-fill{height:4px;border-radius:99px;transition:width .5s ease}
+
+  /* ── PROGRESS ──────────────────────────── */
+  .prog-wrap{margin:6px 0}
+  .prog-label{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-bottom:4px}
+  .prog-bar{height:6px;border-radius:99px;background:var(--border)}
+  .prog-fill{height:6px;border-radius:99px}
+
+  /* ── MODAL ─────────────────────────────── */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(10,26,15,.5);z-index:200;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;transition:opacity var(--anim);
+  }
+  .modal-overlay.open{opacity:1;pointer-events:all}
+  .modal{
+    background:var(--white);border-radius:var(--r-xl);padding:32px;
+    width:100%;max-width:500px;max-height:90vh;overflow-y:auto;
+    transform:translateY(16px);transition:transform var(--anim);
+    box-shadow:var(--shadow-lg);
+  }
+  .modal-overlay.open .modal{transform:translateY(0)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+  .modal-title{font-size:18px;font-weight:700;color:var(--ink)}
+  .modal-close{width:32px;height:32px;border-radius:50%;border:none;background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background var(--anim)}
+  .modal-close:hover{background:var(--border)}
+  .modal-close svg{width:16px;height:16px;fill:none;stroke:var(--ink-2);stroke-width:2}
+  .toast{
+    position:fixed;bottom:28px;right:28px;z-index:500;
+    background:var(--green-800);color:white;border-radius:var(--r-md);
+    padding:12px 18px;font-size:13px;font-weight:500;
+    display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-lg);
+    transform:translateY(80px);opacity:0;transition:all .35s cubic-bezier(.34,1.4,.64,1);
+    pointer-events:none;
+  }
+  .toast.show{transform:translateY(0);opacity:1}
+  .toast svg{width:16px;height:16px;fill:none;stroke:var(--green-200);stroke-width:2}
+
+  /* ── BREADCRUMB ────────────────────────── */
+  .breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-3);margin-bottom:20px}
+  .breadcrumb a{color:var(--green-600);text-decoration:none;font-weight:500;cursor:pointer}
+  .breadcrumb a:hover{text-decoration:underline}
+  .breadcrumb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
+
+  /* ── QR / BARCODE ──────────────────────── */
+  .qr-box{
+    border:1px solid var(--border);border-radius:var(--r-md);padding:16px;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    background:var(--white);
+  }
+  .qr-grid{
+    display:grid;grid-template-columns:repeat(7,8px);grid-template-rows:repeat(7,8px);gap:1px;
+  }
+  .qr-cell{border-radius:1px}
+  .qr-on{background:var(--green-800)}.qr-off{background:transparent}
+
+  /* ── CHART MINI ────────────────────────── */
+  .chart-bars{display:flex;align-items:flex-end;gap:4px;height:60px;padding:0 4px}
+  .chart-bar{flex:1;border-radius:3px 3px 0 0;min-width:8px;background:var(--green-200);transition:background var(--anim)}
+  .chart-bar:hover{background:var(--green-500);cursor:pointer}
+  .chart-bar.active{background:var(--green-600)}
+  .chart-labels{display:flex;gap:4px;padding:4px 4px 0}
+  .chart-lbl{flex:1;text-align:center;font-size:10px;color:var(--ink-3);min-width:8px}
+
+  /* ── UTILS ─────────────────────────────── */
+  .flex{display:flex}.items-center{align-items:center}.gap-8{gap:8px}.gap-12{gap:12px}.gap-16{gap:16px}
+  .ml-auto{margin-left:auto}.mt-4{margin-top:4px}.mt-8{margin-top:8px}.mt-16{margin-top:16px}.mt-20{margin-top:20px}.mb-20{margin-bottom:20px}
+  .text-muted{color:var(--ink-3);font-size:12px}
+  .text-green{color:var(--green-600)}.text-gold{color:var(--gold)}.text-danger{color:var(--danger)}
+  .fw-600{font-weight:600}.fw-700{font-weight:700}
+  .serif{font-family:var(--serif);font-style:italic}
+  .divider{height:1px;background:var(--border);margin:20px 0}
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN ════════════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="mark">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      </div>
+      <div class="name">CAKRA.ID</div>
+    </div>
+    <div class="login-tagline">Ceweng Arsip Kelola Rapi dan Amanah</div>
+    <div class="login-deco"><div class="deco-dot"></div><div class="deco-dot"></div><div class="deco-dot"></div></div>
+    <div class="form-group">
+      <label>Nama Pengguna</label>
+      <input type="text" id="login-user" placeholder="admin.lontar" value="admin.ceweng">
+    </div>
+    <div class="form-group">
+      <label>Kata Sandi</label>
+      <input type="password" id="login-pass" placeholder="••••••••" value="••••••••">
+    </div>
+    <button class="btn btn-primary" onclick="doLogin()">
+      <svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:white;stroke-width:2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10,17 15,12 10,7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      Masuk ke Sistem
+    </button>
+    <div class="login-hint">Sistem Kearsipan Dinamis — Desa Ceweng, Kec. Diwek, Kab. Jombang</div>
+  </div>
+</div>
+
+<!-- ══ APP ══════════════════════════════════════════════════ -->
+<div id="app" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <a class="s-mark" href="#">
+        <div class="s-badge">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+        <div>
+          <div class="s-name">CAKRA.ID</div>
+          <div class="s-tagline">Desa Ceweng · Kec. Diwek · Jombang</div>
+        </div>
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Utama</div>
+      <a class="nav-item active" data-page="dashboard" onclick="showPage('dashboard',this)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dasbor
+      </a>
+      <a class="nav-item" data-page="arsip" onclick="showPage('arsip',this)">
+        <svg viewBox="0 0 24 24"><polyline points="21,8 21,21 3,21 3,8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+        Arsip Dinamis
+        <span class="badge-count">247</span>
+      </a>
+      <a class="nav-item" data-page="tambah" onclick="showPage('tambah',this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Tambah Arsip
+      </a>
+      <a class="nav-item" data-page="kategori" onclick="showPage('kategori',this)">
+        <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+        Kategori
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Laporan</div>
+      <a class="nav-item" data-page="laporan" onclick="showPage('laporan',this)">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Statistik & Laporan
+      </a>
+      <a class="nav-item" onclick="showToast('Fitur log aktivitas tersedia di versi Pro')">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Log Aktivitas
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">AS</div>
+        <div>
+          <div class="user-name">Agus Santoso</div>
+          <div class="user-role">Sekretaris Desa</div>
+        </div>
+        <div class="icon-out" onclick="doLogout()">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-title" id="topbar-title">Dasbor <span id="topbar-sub">Ringkasan Kearsipan</span></div>
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Cari arsip..." oninput="globalSearch(this.value)">
+      </div>
+      <div class="topbar-icon" onclick="showPage('tambah',document.querySelector('[data-page=tambah]'))">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <div class="topbar-icon" onclick="showToast('Tidak ada notifikasi baru')">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <div class="notif-dot"></div>
+      </div>
+      <div class="date-badge" id="date-badge"></div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- ═══ DASBOR ═════════════════════════════════════════ -->
+      <div class="page active page-enter" id="page-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card c-green">
+            <div class="stat-icon c-green"><svg viewBox="0 0 24 24"><polyline points="21,8 21,21 3,21 3,8"/><rect x="1" y="3" width="22" height="5"/></svg></div>
+            <div class="stat-num">247</div>
+            <div class="stat-label">Total Arsip</div>
+            <div class="stat-trend up">↑ 12 arsip bulan ini</div>
+          </div>
+          <div class="stat-card c-gold">
+            <div class="stat-icon c-gold"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+            <div class="stat-num">1.284</div>
+            <div class="stat-label">Layanan Warga</div>
+            <div class="stat-trend up">↑ 8% dari bulan lalu</div>
+          </div>
+          <div class="stat-card c-blue">
+            <div class="stat-icon c-blue"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg></div>
+            <div class="stat-num">38</div>
+            <div class="stat-label">Dokumen Pending</div>
+            <div class="stat-trend warn">⚠ Perlu tindak lanjut</div>
+          </div>
+          <div class="stat-card c-red">
+            <div class="stat-icon c-red"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            <div class="stat-num">5</div>
+            <div class="stat-label">Arsip Kadaluarsa</div>
+            <div class="stat-trend warn">Perlu pembaruan</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Arsip Terbaru -->
+          <div class="card">
+            <div class="sec-head">
+              <div><div class="sec-title">Arsip Masuk Terbaru</div><div class="sec-sub">7 hari terakhir</div></div>
+              <button class="btn-sm btn-outline" onclick="showPage('arsip',document.querySelector('[data-page=arsip]'))">Lihat Semua</button>
+            </div>
+            <div id="recent-list"></div>
+          </div>
+
+          <!-- Aktivitas -->
+          <div class="card">
+            <div class="sec-head">
+              <div><div class="sec-title">Aktivitas Terkini</div><div class="sec-sub">Log sistem real-time</div></div>
+            </div>
+            <div class="activity-item">
+              <div class="act-icon add"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+              <div><div class="act-text"><strong>Surat Ket. Penghasilan</strong> ditambahkan oleh Agus S.</div><div class="act-time">2 menit lalu</div></div>
+            </div>
+            <div class="activity-item">
+              <div class="act-icon edit"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+              <div><div class="act-text"><strong>Kartu Keluarga #2024-089</strong> diperbarui</div><div class="act-time">15 menit lalu</div></div>
+            </div>
+            <div class="activity-item">
+              <div class="act-icon view"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+              <div><div class="act-text"><strong>Surat Pengantar KTP</strong> diakses oleh Siti R.</div><div class="act-time">1 jam lalu</div></div>
+            </div>
+            <div class="activity-item">
+              <div class="act-icon add"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+              <div><div class="act-text"><strong>Ket. Domisili #2024-112</strong> baru dibuat</div><div class="act-time">2 jam lalu</div></div>
+            </div>
+            <div class="activity-item">
+              <div class="act-icon del"><svg viewBox="0 0 24 24"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg></div>
+              <div><div class="act-text"><strong>Arsip Duplikat #2023-441</strong> dihapus</div><div class="act-time">Kemarin, 14:30</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistik Kategori -->
+        <div class="card mt-20">
+          <div class="sec-head">
+            <div><div class="sec-title">Distribusi Arsip per Kategori</div><div class="sec-sub">Tahun 2024</div></div>
+            <button class="btn-sm btn-outline" onclick="showPage('laporan',document.querySelector('[data-page=laporan]'))">Laporan Lengkap</button>
+          </div>
+          <div class="grid-3" style="margin-top:8px">
+            <div>
+              <div class="prog-label"><span>Arsip Vital</span><span style="color:var(--danger);font-weight:600">35 berkas</span></div>
+              <div class="prog-bar"><div class="prog-fill" style="width:14%;background:var(--danger)"></div></div>
+            </div>
+            <div>
+              <div class="prog-label"><span>Arsip Aktif</span><span class="text-green fw-600">98 berkas</span></div>
+              <div class="prog-bar"><div class="prog-fill" style="width:40%;background:var(--green-500)"></div></div>
+            </div>
+            <div>
+              <div class="prog-label"><span>Arsip Inaktif</span><span style="color:var(--info);font-weight:600">114 berkas</span></div>
+              <div class="prog-bar"><div class="prog-fill" style="width:46%;background:var(--info)"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ARSIP ══════════════════════════════════════════ -->
+      <div class="page" id="page-arsip">
+        <div class="sec-head mb-20">
+          <div>
+            <div class="sec-title" style="font-size:18px">Arsip Dinamis</div>
+            <div class="sec-sub">Layanan Masyarakat Desa Ceweng — 247 dokumen terdaftar</div>
+          </div>
+          <div class="flex gap-8">
+            <button class="btn-sm btn-outline" onclick="showToast('Mengekspor data arsip...')">
+              <svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Ekspor
+            </button>
+            <button class="btn-sm btn-green" onclick="showPage('tambah',document.querySelector('[data-page=tambah]'))">
+              <svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:none;stroke:white;stroke-width:2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Tambah Arsip
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-input" style="flex:2">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="arsip-search" placeholder="Cari nomor arsip, nama pemohon, atau jenis surat..." oninput="filterArsip()">
+          </div>
+          <select class="filter-select" id="filter-kategori" onchange="filterArsip()">
+            <option value="">Semua Kategori</option>
+            <option value="Arsip Vital">Arsip Vital</option>
+            <option value="Arsip Aktif">Arsip Aktif</option>
+            <option value="Arsip Inaktif">Arsip Inaktif</option>
+          </select>
+          <select class="filter-select" id="filter-status" onchange="filterArsip()">
+            <option value="">Semua Status</option>
+            <option value="Aktif">Aktif</option>
+            <option value="Pending">Pending</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Kadaluarsa">Kadaluarsa</option>
+          </select>
+          <select class="filter-select" id="filter-tahun" onchange="filterArsip()">
+            <option value="">Semua Tahun</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No. Arsip</th>
+                <th>Jenis Surat / Dokumen</th>
+                <th>Pemohon</th>
+                <th>Kategori</th>
+                <th>Tanggal</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="arsip-table-body"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px">
+          <div class="text-muted">Menampilkan <span id="arsip-count" style="font-weight:600;color:var(--ink)">0</span> dari 247 arsip</div>
+          <div class="flex gap-8">
+            <button class="btn-sm btn-outline">← Sebelumnya</button>
+            <button class="btn-sm btn-outline" style="background:var(--green-50);border-color:var(--green-200);color:var(--green-700)">1</button>
+            <button class="btn-sm btn-outline">2</button>
+            <button class="btn-sm btn-outline">3</button>
+            <button class="btn-sm btn-outline">Berikutnya →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ TAMBAH ARSIP ═══════════════════════════════════ -->
+      <div class="page" id="page-tambah">
+        <div class="sec-head mb-20">
+          <div>
+            <div class="sec-title" style="font-size:18px">Tambah Arsip Baru</div>
+            <div class="sec-sub">Formulir pencatatan arsip dinamis layanan masyarakat</div>
+          </div>
+          <button class="btn-sm btn-outline" onclick="showPage('arsip',document.querySelector('[data-page=arsip]'))">← Kembali</button>
+        </div>
+        <div class="grid-2" style="align-items:start">
+          <div>
+            <div class="card" style="margin-bottom:20px">
+              <div class="sec-title" style="margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)">Informasi Dokumen</div>
+              <div class="form-row">
+                <div>
+                  <label class="field-label">Jenis Surat / Dokumen</label>
+                  <select class="field-input" id="f-jenis">
+                    <option value="">-- Pilih Jenis --</option>
+                    <option>Surat Keterangan Domisili</option>
+                    <option>Surat Keterangan Penghasilan</option>
+                    <option>Surat Keterangan Tidak Mampu</option>
+                    <option>Surat Pengantar KTP</option>
+                    <option>Surat Pengantar Kartu Keluarga</option>
+                    <option>Surat Keterangan Kelahiran</option>
+                    <option>Surat Keterangan Kematian</option>
+                    <option>Surat Pengantar Nikah</option>
+                    <option>Surat Keterangan Usaha</option>
+                    <option>Surat Pengantar SKCK</option>
+                    <option>Surat Tanah / Girik</option>
+                    <option>Lainnya</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Kategori</label>
+                  <select class="field-input" id="f-kategori">
+                    <option value="">-- Pilih Kategori --</option>
+                    <option>Arsip Vital</option>
+                    <option>Arsip Aktif</option>
+                    <option>Arsip Inaktif</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="field-label">Nomor Arsip (Otomatis)</label>
+                  <input class="field-input" type="text" id="f-nomor" value="ARK/2024/DS-249" readonly style="background:var(--surface);color:var(--ink-3)">
+                </div>
+                <div>
+                  <label class="field-label">Tanggal Pembuatan</label>
+                  <input class="field-input" type="date" id="f-tanggal" value="2024-07-15">
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="field-label">Status Dokumen</label>
+                  <select class="field-input" id="f-status">
+                    <option>Aktif</option>
+                    <option>Pending</option>
+                    <option>Selesai</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Masa Berlaku</label>
+                  <input class="field-input" type="date" id="f-berlaku" value="2025-07-15">
+                </div>
+              </div>
+              <div class="form-row full">
+                <div>
+                  <label class="field-label">Keterangan / Catatan</label>
+                  <textarea class="field-input" id="f-catatan" placeholder="Tambahkan keterangan atau catatan penting..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="sec-title" style="margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)">Unggah Dokumen</div>
+              <div class="upload-zone" onclick="showToast('Fitur unggah berkas tersedia — pilih file PDF atau gambar')">
+                <div class="upload-icon">
+                  <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <div class="upload-text">Seret & lepas berkas di sini, atau klik untuk memilih</div>
+                <div class="upload-hint">Mendukung: PDF, JPG, PNG, DOC — Maks. 10MB per berkas</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom:20px">
+              <div class="sec-title" style="margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)">Data Pemohon</div>
+              <div class="form-row full">
+                <div>
+                  <label class="field-label">Nama Lengkap Pemohon</label>
+                  <input class="field-input" type="text" id="f-nama" placeholder="Tulis nama lengkap sesuai KTP">
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="field-label">NIK</label>
+                  <input class="field-input" type="text" id="f-nik" placeholder="16 digit NIK">
+                </div>
+                <div>
+                  <label class="field-label">No. Telepon</label>
+                  <input class="field-input" type="text" id="f-telp" placeholder="08xx-xxxx-xxxx">
+                </div>
+              </div>
+              <div class="form-row full">
+                <div>
+                  <label class="field-label">Alamat Lengkap</label>
+                  <textarea class="field-input" id="f-alamat" placeholder="RT/RW, Dusun, Desa Ceweng, Kec. Diwek..." style="min-height:70px"></textarea>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="field-label">RT</label>
+                  <select class="field-input">
+                    <option>RT 001</option><option>RT 002</option><option>RT 003</option><option>RT 004</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">RW</label>
+                  <select class="field-input">
+                    <option>RW 001</option><option>RW 002</option><option>RW 003</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="field-label">Keperluan</label>
+                  <select class="field-input">
+                    <option>Pengajuan Beasiswa</option>
+                    <option>Lamaran Kerja</option>
+                    <option>Administrasi Bank</option>
+                    <option>Keperluan Sekolah</option>
+                    <option>Pengajuan Bansos</option>
+                    <option>Lainnya</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Petugas</label>
+                  <select class="field-input">
+                    <option>Agus Santoso</option>
+                    <option>Siti Rahayu</option>
+                    <option>Budi Pratama</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pratinjau ID Arsip -->
+            <div class="card" style="border:1.5px solid var(--green-100);background:var(--green-50)">
+              <div class="sec-title" style="color:var(--green-800);margin-bottom:12px">Pratinjau Nomor Arsip</div>
+              <div style="display:flex;align-items:center;gap:16px">
+                <div class="qr-box" style="flex-shrink:0">
+                  <div class="qr-grid" id="qr-grid"></div>
+                  <div style="font-size:9px;color:var(--ink-3);letter-spacing:.5px;margin-top:4px">ARK/2024/249</div>
+                </div>
+                <div>
+                  <div style="font-size:22px;font-weight:700;color:var(--green-800);font-family:monospace">ARK/2024/DS-249</div>
+                  <div style="font-size:12px;color:var(--ink-3);margin-top:4px">Desa Ceweng · Kec. Diwek · Kab. Jombang</div>
+                  <div style="font-size:11px;color:var(--ink-3);margin-top:2px">Dibuat: 15 Juli 2024</div>
+                  <div style="display:flex;gap:6px;margin-top:10px">
+                    <span class="badge badge-gold">Arsip Dinamis</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-20">
+          <div class="form-actions">
+            <button class="btn-sm btn-green" style="padding:10px 24px;font-size:13px" onclick="simpanArsip()">
+              <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:white;stroke-width:2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17,21 17,13 7,13 7,21"/><polyline points="7,3 7,8 15,8"/></svg>
+              Simpan Arsip
+            </button>
+            <button class="btn-sm btn-outline" onclick="showToast('Draft tersimpan sementara')">Simpan Draft</button>
+            <button class="btn-sm" style="color:var(--danger);border:1.5px solid #fdecea;background:none;padding:10px 16px;border-radius:var(--r-sm);font-size:12px;font-weight:600;cursor:pointer" onclick="resetForm()">Bersihkan Formulir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ KATEGORI ═══════════════════════════════════════ -->
+      <div class="page" id="page-kategori">
+        <div class="sec-head mb-20">
+          <div>
+            <div class="sec-title" style="font-size:18px">Kelola Kategori Arsip</div>
+            <div class="sec-sub">Klasifikasi arsip berdasarkan nilai guna dan masa retensi</div>
+          </div>
+          <button class="btn-sm btn-green" onclick="showToast('Dialog tambah kategori dibuka')">
+            <svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:none;stroke:white;stroke-width:2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Tambah Kategori
+          </button>
+        </div>
+        <div class="grid-3">
+          <!-- Arsip Vital -->
+          <div class="kat-card" onclick="filterKat('Arsip Vital')" style="border-top:3px solid var(--danger)">
+            <div class="kat-head">
+              <div class="kat-icon" style="background:#fdecea;color:var(--danger)">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <div>
+                <div class="kat-name">Arsip Vital</div>
+                <div class="kat-num">35 berkas terdaftar</div>
+              </div>
+            </div>
+            <div class="kat-bar"><div class="kat-fill" style="width:28%;background:var(--danger)"></div></div>
+            <div style="font-size:11px;color:var(--ink-3)">Dokumen permanen bernilai tinggi — tidak dapat dimusnahkan.</div>
+            <div style="font-size:10px;color:var(--danger);font-weight:600;margin-top:2px">Retensi: Permanen</div>
+          </div>
+          <!-- Arsip Aktif -->
+          <div class="kat-card" onclick="filterKat('Arsip Aktif')" style="border-top:3px solid var(--green-500)">
+            <div class="kat-head">
+              <div class="kat-icon" style="background:var(--green-50);color:var(--green-600)">
+                <svg viewBox="0 0 24 24"><polyline points="21,8 21,21 3,21 3,8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+              </div>
+              <div>
+                <div class="kat-name">Arsip Aktif</div>
+                <div class="kat-num">98 berkas terdaftar</div>
+              </div>
+            </div>
+            <div class="kat-bar"><div class="kat-fill" style="width:79%;background:var(--green-500)"></div></div>
+            <div style="font-size:11px;color:var(--ink-3)">Dokumen yang masih digunakan secara langsung dalam kegiatan operasional.</div>
+            <div style="font-size:10px;color:var(--green-600);font-weight:600;margin-top:2px">Retensi: 1–5 Tahun</div>
+          </div>
+          <!-- Arsip Inaktif -->
+          <div class="kat-card" onclick="filterKat('Arsip Inaktif')" style="border-top:3px solid var(--info)">
+            <div class="kat-head">
+              <div class="kat-icon" style="background:#e8f2fb;color:var(--info)">
+                <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+              </div>
+              <div>
+                <div class="kat-name">Arsip Inaktif</div>
+                <div class="kat-num">114 berkas terdaftar</div>
+              </div>
+            </div>
+            <div class="kat-bar"><div class="kat-fill" style="width:92%;background:var(--info)"></div></div>
+            <div style="font-size:11px;color:var(--ink-3)">Dokumen yang sudah tidak digunakan secara langsung namun masih disimpan.</div>
+            <div style="font-size:10px;color:var(--info);font-weight:600;margin-top:2px">Retensi: Jadwal Retensi Arsip</div>
+          </div>
+        </div>
+
+        <!-- Penjelasan Kategori -->
+        <div class="card mt-20">
+          <div class="sec-head"><div class="sec-title">Panduan Klasifikasi Arsip</div></div>
+          <div class="grid-3" style="margin-top:8px;gap:20px">
+            <div style="padding:16px;background:#fdecea;border-radius:var(--r-md);border-left:4px solid var(--danger)">
+              <div style="font-size:13px;font-weight:700;color:var(--danger);margin-bottom:6px">🔴 Arsip Vital</div>
+              <div style="font-size:12px;color:var(--ink-2);line-height:1.6">Arsip yang keberadaannya merupakan persyaratan dasar bagi kelangsungan operasional organisasi. Tidak dapat digantikan dan tidak boleh dimusnahkan. Contoh: Surat Tanah, Akta, APBDes, Peraturan Desa.</div>
+            </div>
+            <div style="padding:16px;background:var(--green-50);border-radius:var(--r-md);border-left:4px solid var(--green-500)">
+              <div style="font-size:13px;font-weight:700;color:var(--green-700);margin-bottom:6px">🟢 Arsip Aktif</div>
+              <div style="font-size:12px;color:var(--ink-2);line-height:1.6">Arsip yang masih dipergunakan secara langsung dalam pelaksanaan kegiatan. Frekuensi penggunaan tinggi dan disimpan di unit pengolah. Contoh: Surat Pengantar KTP, Domisili, Keterangan Tidak Mampu, Administrasi berjalan.</div>
+            </div>
+            <div style="padding:16px;background:#e8f2fb;border-radius:var(--r-md);border-left:4px solid var(--info)">
+              <div style="font-size:13px;font-weight:700;color:#134d7a;margin-bottom:6px">🔵 Arsip Inaktif</div>
+              <div style="font-size:12px;color:var(--ink-2);line-height:1.6">Arsip yang sudah tidak digunakan secara langsung dalam kegiatan sehari-hari. Disimpan di unit kearsipan untuk keperluan referensi. Contoh: Arsip yang masa berlakunya telah berakhir atau telah selesai prosesnya.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ LAPORAN ════════════════════════════════════════ -->
+      <div class="page" id="page-laporan">
+        <div class="sec-head mb-20">
+          <div>
+            <div class="sec-title" style="font-size:18px">Statistik & Laporan</div>
+            <div class="sec-sub">Analisis kearsipan Desa Ceweng Tahun 2024</div>
+          </div>
+          <div class="flex gap-8">
+            <select class="filter-select">
+              <option>Tahun 2024</option><option>Tahun 2023</option><option>Tahun 2022</option>
+            </select>
+            <button class="btn-sm btn-green" onclick="showToast('Mengunduh laporan PDF...')">
+              <svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:none;stroke:white;stroke-width:2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Unduh Laporan
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card c-green"><div class="stat-icon c-green"><svg viewBox="0 0 24 24"><polyline points="21,8 21,21 3,21 3,8"/><rect x="1" y="3" width="22" height="5"/></svg></div><div class="stat-num">247</div><div class="stat-label">Total Arsip 2024</div><div class="stat-trend up">Naik 23% vs 2023</div></div>
+          <div class="stat-card c-gold"><div class="stat-icon c-gold"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="stat-num">1.284</div><div class="stat-label">Total Pemohon</div><div class="stat-trend up">Rata-rata 5,2/hari</div></div>
+          <div class="stat-card c-blue"><div class="stat-icon c-blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div><div class="stat-num">1,4</div><div class="stat-label">Hari Rata-rata Proses</div><div class="stat-trend up">Turun 0,3 hari vs 2023</div></div>
+          <div class="stat-card c-green"><div class="stat-icon c-green"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></div><div class="stat-num">96%</div><div class="stat-label">Tingkat Penyelesaian</div><div class="stat-trend up">Target: 95%</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="sec-head"><div class="sec-title">Arsip per Bulan (2024)</div></div>
+            <div class="chart-bars" id="monthly-chart"></div>
+            <div class="chart-labels" id="monthly-labels"></div>
+          </div>
+          <div class="card">
+            <div class="sec-head"><div class="sec-title">Jenis Surat Terpopuler</div></div>
+            <div id="top-surat"></div>
+          </div>
+        </div>
+
+        <div class="card mt-20">
+          <div class="sec-head"><div class="sec-title">Ringkasan per Kategori</div></div>
+          <table>
+            <thead><tr><th>Kategori</th><th>Jumlah Berkas</th><th>Selesai</th><th>Pending</th><th>Persentase</th><th>Tren</th></tr></thead>
+            <tbody>
+              <tr><td class="bold"><span class="cat-tag cat-vital">Arsip Vital</span></td><td>35</td><td><span class="badge badge-green">35</span></td><td><span class="badge badge-gray">0</span></td><td><div class="prog-bar" style="height:5px;width:120px;display:inline-block"><div class="prog-fill" style="width:14%;height:5px;background:var(--danger)"></div></div> 14%</td><td style="color:var(--green-500);font-weight:600">↑ +3</td></tr>
+              <tr><td class="bold"><span class="cat-tag cat-aktif">Arsip Aktif</span></td><td>98</td><td><span class="badge badge-green">82</span></td><td><span class="badge badge-gold">16</span></td><td><div class="prog-bar" style="height:5px;width:120px;display:inline-block"><div class="prog-fill" style="width:40%;height:5px;background:var(--green-500)"></div></div> 40%</td><td style="color:var(--green-500);font-weight:600">↑ +15</td></tr>
+              <tr><td class="bold"><span class="cat-tag cat-inaktif">Arsip Inaktif</span></td><td>114</td><td><span class="badge badge-blue">114</span></td><td><span class="badge badge-gray">0</span></td><td><div class="prog-bar" style="height:5px;width:120px;display:inline-block"><div class="prog-fill" style="width:46%;height:5px;background:var(--info)"></div></div> 46%</td><td style="color:var(--ink-3);font-weight:600">→ 0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══ DETAIL (hidden, shown via JS) ════════════════ -->
+      <div class="page" id="page-detail">
+        <div class="breadcrumb">
+          <a onclick="showPage('arsip',document.querySelector('[data-page=arsip]'))">Arsip Dinamis</a>
+          <svg viewBox="0 0 24 24"><polyline points="9,18 15,12 9,6"/></svg>
+          <span id="detail-breadcrumb">Detail Arsip</span>
+        </div>
+        <div class="detail-header">
+          <div class="detail-badge">
+            <svg viewBox="0 0 24 24" style="width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2"><polyline points="21,8 21,21 3,21 3,8"/><rect x="1" y="3" width="22" height="5"/></svg>
+            Arsip Dinamis — Layanan Masyarakat
+          </div>
+          <div class="detail-title" id="detail-title">Surat Keterangan Domisili</div>
+          <div class="detail-meta">
+            <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span id="detail-tanggal">15 Juli 2024</span></span>
+            <span><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span id="detail-pemohon">Ahmad Fauzi</span></span>
+            <span><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Desa Ceweng, Kec. Ceweng</span>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box"><div class="info-key">No. Arsip</div><div class="info-val" id="detail-nomor" style="font-family:monospace;color:var(--green-700)">ARK/2024/DS-112</div></div>
+          <div class="info-box"><div class="info-key">Kategori</div><div class="info-val" id="detail-kategori">Arsip Aktif</div></div>
+          <div class="info-box"><div class="info-key">Status</div><div class="info-val" id="detail-status-box"><span class="badge badge-green">Aktif</span></div></div>
+          <div class="info-box"><div class="info-key">NIK Pemohon</div><div class="info-val" id="detail-nik" style="font-family:monospace">3518xxxxxxxxxxxx</div></div>
+          <div class="info-box"><div class="info-key">Petugas</div><div class="info-val" id="detail-petugas">Agus Santoso</div></div>
+          <div class="info-box"><div class="info-key">Masa Berlaku</div><div class="info-val" id="detail-berlaku">15 Juli 2025</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="doc-preview">
+            <div class="doc-icon">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+              <div class="doc-ext">PDF</div>
+            </div>
+            <div>
+              <div class="doc-name" id="detail-filename">SK_Domisili_AhmadFauzi_2024.pdf</div>
+              <div class="doc-size">Ukuran: 142 KB · Diunggah 15 Jul 2024</div>
+              <div class="doc-btns">
+                <button class="btn-sm btn-green" onclick="showToast('Mengunduh dokumen...')">
+                  <svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:white;stroke-width:2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Unduh
+                </button>
+                <button class="btn-sm btn-outline" onclick="showToast('Membuka pratinjau dokumen...')">Pratinjau</button>
+                <button class="btn-sm btn-outline" onclick="showToast('Mencetak dokumen...')">Cetak</button>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:12px">
+            <div class="sec-title" style="font-size:14px">Riwayat Perubahan</div>
+            <div class="activity-item" style="padding:8px 0">
+              <div class="act-icon add" style="width:28px;height:28px"><svg viewBox="0 0 24 24" style="width:13px;height:13px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+              <div><div class="act-text">Arsip <strong>dibuat</strong> oleh Agus S.</div><div class="act-time">15 Jul 2024 · 09.12</div></div>
+            </div>
+            <div class="activity-item" style="padding:8px 0">
+              <div class="act-icon view" style="width:28px;height:28px"><svg viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+              <div><div class="act-text">Diakses oleh <strong>Siti R.</strong></div><div class="act-time">16 Jul 2024 · 10.45</div></div>
+            </div>
+            <div style="margin-top:auto;display:flex;gap:8px">
+              <button class="btn-sm btn-outline" onclick="showToast('Mode edit arsip dibuka')">
+                <svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                Edit
+              </button>
+              <button class="btn-sm" style="color:var(--danger);border:1.5px solid #fdecea;background:none;padding:7px 14px;border-radius:var(--r-sm);font-size:12px;font-weight:600;cursor:pointer" onclick="showToast('Konfirmasi penghapusan dibatalkan')">Hapus</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>
+  <span id="toast-msg"></span>
+</div>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+const arsipData=[
+  {id:"ARK/2024/DS-112",jenis:"Surat Keterangan Domisili",pemohon:"Ahmad Fauzi",nik:"351801xxxxxxxx01",kategori:"Arsip Aktif",tanggal:"15 Jul 2024",status:"Aktif",petugas:"Agus Santoso",berlaku:"15 Jul 2025"},
+  {id:"ARK/2024/DS-111",jenis:"Surat Keterangan Penghasilan OT",pemohon:"Siti Rahayu",nik:"351801xxxxxxxx02",kategori:"Arsip Inaktif",tanggal:"14 Jul 2024",status:"Selesai",petugas:"Siti Rahayu",berlaku:"14 Okt 2024"},
+  {id:"ARK/2024/DS-110",jenis:"Surat Pengantar KTP",pemohon:"Budi Santoso",nik:"351801xxxxxxxx03",kategori:"Arsip Inaktif",tanggal:"13 Jul 2024",status:"Selesai",petugas:"Agus Santoso",berlaku:"-"},
+  {id:"ARK/2024/DS-109",jenis:"Surat Keterangan Tidak Mampu",pemohon:"Dewi Lestari",nik:"351801xxxxxxxx04",kategori:"Arsip Aktif",tanggal:"12 Jul 2024",status:"Aktif",petugas:"Budi Pratama",berlaku:"12 Jan 2025"},
+  {id:"ARK/2024/DS-108",jenis:"Surat Pengantar SKCK",pemohon:"Rudi Hartono",nik:"351801xxxxxxxx05",kategori:"Arsip Aktif",tanggal:"11 Jul 2024",status:"Pending",petugas:"Agus Santoso",berlaku:"-"},
+  {id:"ARK/2024/DS-107",jenis:"Surat Tanah / Girik",pemohon:"Sri Mulyati",nik:"351801xxxxxxxx06",kategori:"Arsip Vital",tanggal:"10 Jul 2024",status:"Aktif",petugas:"Budi Pratama",berlaku:"Permanen"},
+  {id:"ARK/2024/DS-106",jenis:"Surat Pengantar Kartu Keluarga",pemohon:"Hendra Wijaya",nik:"351801xxxxxxxx07",kategori:"Arsip Inaktif",tanggal:"09 Jul 2024",status:"Selesai",petugas:"Siti Rahayu",berlaku:"-"},
+  {id:"ARK/2024/DS-105",jenis:"Surat Keterangan Usaha",pemohon:"Yuni Astuti",nik:"351801xxxxxxxx08",kategori:"Arsip Aktif",tanggal:"08 Jul 2024",status:"Aktif",petugas:"Agus Santoso",berlaku:"08 Jul 2025"},
+  {id:"ARK/2024/DS-104",jenis:"Laporan APBDes 2024",pemohon:"Pemerintah Desa",nik:"-",kategori:"Arsip Vital",tanggal:"01 Jul 2024",status:"Aktif",petugas:"Agus Santoso",berlaku:"31 Des 2024"},
+  {id:"ARK/2024/DS-103",jenis:"Surat Pengantar Nikah",pemohon:"Eko Prasetyo",nik:"351801xxxxxxxx09",kategori:"Arsip Inaktif",tanggal:"28 Jun 2024",status:"Selesai",petugas:"Budi Pratama",berlaku:"-"},
+  {id:"ARK/2024/DS-102",jenis:"Surat Keterangan Domisili",pemohon:"Rina Kusuma",nik:"351801xxxxxxxx10",kategori:"Arsip Inaktif",tanggal:"27 Jun 2024",status:"Kadaluarsa",petugas:"Siti Rahayu",berlaku:"27 Jun 2024"},
+  {id:"ARK/2023/DS-098",jenis:"Surat Keterangan Penghasilan OT",pemohon:"Agung Purnomo",nik:"351801xxxxxxxx11",kategori:"Arsip Inaktif",tanggal:"15 Des 2023",status:"Selesai",petugas:"Agus Santoso",berlaku:"15 Mar 2024"},
+];
+
+const catMap={
+  "Arsip Vital":"cat-vital","Arsip Aktif":"cat-aktif","Arsip Inaktif":"cat-inaktif"
+};
+const statMap={
+  "Aktif":"badge-green","Selesai":"badge-blue","Pending":"badge-gold","Kadaluarsa":"badge-red"
+};
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded',()=>{
+  // Date badge
+  const d=new Date();
+  document.getElementById('date-badge').textContent=d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  buildRecentList();
+  buildArsipTable(arsipData);
+  buildMonthlyChart();
+  buildTopSurat();
+  buildQR();
+});
+
+// ── LOGIN ─────────────────────────────────────────────────────────────────────
+function doLogin(){
+  const ls=document.getElementById('login-screen');
+  ls.classList.add('hidden');
+  setTimeout(()=>{
+    ls.style.display='none';
+    document.getElementById('app').style.display='flex';
+  },500);
+}
+function doLogout(){
+  document.getElementById('app').style.display='none';
+  const ls=document.getElementById('login-screen');
+  ls.style.display='flex';
+  ls.style.opacity='0';
+  ls.classList.remove('hidden');
+  requestAnimationFrame(()=>{ls.style.opacity='';});
+}
+document.getElementById('login-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+document.getElementById('login-user').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+
+// ── PAGE NAV ──────────────────────────────────────────────────────────────────
+const pageTitles={
+  dashboard:['Dasbor','Ringkasan Kearsipan'],
+  arsip:['Arsip Dinamis','Layanan Masyarakat'],
+  tambah:['Tambah Arsip','Formulir Pencatatan Baru'],
+  kategori:['Kategori Arsip','Klasifikasi Dokumen'],
+  laporan:['Statistik & Laporan','Analisis Kearsipan 2024'],
+  detail:['Detail Arsip','Informasi Dokumen']
+};
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active')});
+  document.querySelectorAll('.nav-item').forEach(n=>{n.classList.remove('active')});
+  const pg=document.getElementById('page-'+id);
+  if(pg){pg.classList.add('active');pg.classList.remove('page-enter');void pg.offsetWidth;pg.classList.add('page-enter');}
+  if(el)el.classList.add('active');
+  const t=pageTitles[id]||[id,''];
+  document.getElementById('topbar-title').innerHTML=t[0]+' <span id="topbar-sub">'+t[1]+'</span>';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── ARSIP TABLE ───────────────────────────────────────────────────────────────
+function buildArsipTable(data){
+  const tbody=document.getElementById('arsip-table-body');
+  tbody.innerHTML='';
+  data.forEach(a=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td class="bold" style="font-family:monospace;font-size:12px;color:var(--green-700)">${a.id}</td>
+      <td class="bold">${a.jenis}</td>
+      <td>${a.pemohon}</td>
+      <td><span class="cat-tag ${catMap[a.kategori]||''}">${a.kategori}</span></td>
+      <td>${a.tanggal}</td>
+      <td><span class="badge ${statMap[a.status]||'badge-gray'}">${a.status}</span></td>
+      <td>
+        <div class="flex gap-8">
+          <button class="btn-sm btn-outline" onclick='showDetail(${JSON.stringify(a)})' style="padding:5px 10px">Detail</button>
+          <button class="btn-sm btn-outline" onclick="showToast('Mengunduh ${a.id}...')" style="padding:5px 10px">
+            <svg viewBox="0 0 24 24" style="width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+        </div>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('arsip-count').textContent=data.length;
+}
+
+function filterArsip(){
+  const q=document.getElementById('arsip-search').value.toLowerCase();
+  const kat=document.getElementById('filter-kategori').value;
+  const stat=document.getElementById('filter-status').value;
+  const thn=document.getElementById('filter-tahun').value;
+  const f=arsipData.filter(a=>{
+    const matchQ=!q||(a.id+a.jenis+a.pemohon).toLowerCase().includes(q);
+    const matchK=!kat||a.kategori===kat;
+    const matchS=!stat||a.status===stat;
+    const matchT=!thn||a.id.includes(thn);
+    return matchQ&&matchK&&matchS&&matchT;
+  });
+  buildArsipTable(f);
+}
+
+function globalSearch(val){
+  if(!val)return;
+  if(document.getElementById('page-arsip').classList.contains('active')){
+    document.getElementById('arsip-search').value=val;
+    filterArsip();
+  } else {
+    document.getElementById('arsip-search').value=val;
+    showPage('arsip',document.querySelector('[data-page=arsip]'));
+    filterArsip();
+  }
+}
+
+// ── DETAIL ────────────────────────────────────────────────────────────────────
+function showDetail(a){
+  document.getElementById('detail-breadcrumb').textContent=a.id;
+  document.getElementById('detail-title').textContent=a.jenis;
+  document.getElementById('detail-tanggal').textContent=a.tanggal;
+  document.getElementById('detail-pemohon').textContent=a.pemohon;
+  document.getElementById('detail-nomor').textContent=a.id;
+  document.getElementById('detail-kategori').textContent=a.kategori;
+  document.getElementById('detail-status-box').innerHTML=`<span class="badge ${statMap[a.status]||'badge-gray'}">${a.status}</span>`;
+  document.getElementById('detail-nik').textContent=a.nik;
+  document.getElementById('detail-petugas').textContent=a.petugas;
+  document.getElementById('detail-berlaku').textContent=a.berlaku;
+  document.getElementById('detail-filename').textContent=a.jenis.replace(/ /g,'_')+'_'+a.pemohon.replace(/ /g,'')+'_2024.pdf';
+  showPage('detail',null);
+}
+
+// ── RECENT LIST ───────────────────────────────────────────────────────────────
+function buildRecentList(){
+  const el=document.getElementById('recent-list');
+  const recent=arsipData.slice(0,5);
+  el.innerHTML='';
+  recent.forEach(a=>{
+    const div=document.createElement('div');
+    div.className='activity-item';
+    div.style.cursor='pointer';
+    div.onclick=()=>showDetail(a);
+    div.innerHTML=`
+      <div class="act-icon add"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg></div>
+      <div style="flex:1">
+        <div class="act-text"><strong>${a.jenis}</strong></div>
+        <div class="act-time">${a.pemohon} · ${a.tanggal}</div>
+      </div>
+      <span class="badge ${statMap[a.status]||'badge-gray'}">${a.status}</span>`;
+    el.appendChild(div);
+  });
+}
+
+// ── CHART ─────────────────────────────────────────────────────────────────────
+function buildMonthlyChart(){
+  const vals=[12,15,11,18,22,19,25,23,20,0,0,0];
+  const lbls=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Ags','Sep','Okt','Nov','Des'];
+  const max=Math.max(...vals)||1;
+  const bar=document.getElementById('monthly-chart');
+  const lbl=document.getElementById('monthly-labels');
+  bar.innerHTML='';lbl.innerHTML='';
+  vals.forEach((v,i)=>{
+    const b=document.createElement('div');
+    b.className='chart-bar'+(i===6?' active':'');
+    b.style.height=v?(v/max*100)+'%':'4px';
+    b.title=lbls[i]+': '+v+' arsip';
+    bar.appendChild(b);
+    const l=document.createElement('div');
+    l.className='chart-lbl';l.textContent=lbls[i];
+    lbl.appendChild(l);
+  });
+}
+
+function buildTopSurat(){
+  const el=document.getElementById('top-surat');
+  const data=[
+    {name:'Surat Ket. Domisili',n:42,max:42},
+    {name:'Surat Pengantar KTP',n:35,max:42},
+    {name:'Surat Ket. Tidak Mampu',n:28,max:42},
+    {name:'Surat Pengantar SKCK',n:21,max:42},
+    {name:'Surat Ket. Penghasilan',n:18,max:42},
+  ];
+  el.innerHTML='';
+  data.forEach(d=>{
+    el.innerHTML+=`<div class="prog-wrap">
+      <div class="prog-label"><span>${d.name}</span><span class="fw-600 text-green">${d.n}</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${Math.round(d.n/d.max*100)}%;background:var(--green-400)"></div></div>
+    </div>`;
+  });
+}
+
+// ── QR CODE (simple decorative) ───────────────────────────────────────────────
+function buildQR(){
+  const el=document.getElementById('qr-grid');
+  if(!el)return;
+  const pat=[1,1,1,0,1,1,1,1,0,0,0,1,0,0,1,0,1,1,0,0,0,1,1,0,1,1,0,1,1,0,1,1,0,1,0,1,1,0,1,1,0,1,1,1,1,0,0,0,1];
+  el.innerHTML='';
+  pat.forEach(v=>{
+    const c=document.createElement('div');
+    c.className='qr-cell '+(v?'qr-on':'qr-off');
+    el.appendChild(c);
+  });
+}
+
+// ── FORM ──────────────────────────────────────────────────────────────────────
+function simpanArsip(){
+  const nama=document.getElementById('f-nama').value;
+  const jenis=document.getElementById('f-jenis').value;
+  if(!nama||!jenis){showToast('Lengkapi nama pemohon dan jenis surat terlebih dahulu','warn');return;}
+  showToast('Arsip berhasil disimpan! No. ARK/2024/DS-249');
+  setTimeout(()=>showPage('arsip',document.querySelector('[data-page=arsip]')),1500);
+}
+function resetForm(){
+  ['f-nama','f-nik','f-telp','f-alamat','f-catatan'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.value='';
+  });
+  ['f-jenis','f-kategori','f-status'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.selectedIndex=0;
+  });
+  showToast('Formulir telah dibersihkan');
+}
+
+// ── KATEGORI FILTER ───────────────────────────────────────────────────────────
+function filterKat(kat){
+  document.getElementById('filter-kategori').value=kat;
+  showPage('arsip',document.querySelector('[data-page=arsip]'));
+  filterArsip();
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+</script>
+</body>
+</html>

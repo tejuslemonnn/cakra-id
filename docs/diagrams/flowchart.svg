@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2509.2100000000005 1147.55" width="2509.2100000000005" height="1147.55" style="--bg:#1a1b26;--fg:#a9b1d6;--line:#3d59a1;--accent:#7aa2f7;--muted:#565f89;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 30%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="4.8" refX="8" refY="2.4" orient="auto">
+    <polygon points="0 0, 8 2.4, 0 4.8" fill="var(--_arrow)" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="4.8" refX="0" refY="2.4" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.4, 8 4.8" fill="var(--_arrow)" />
+  </marker>
+</defs>
+<polyline points="134.6500000000001,76 134.6500000000001,115.99999999999999" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="134.6500000000001,250.64999999999998 134.6500000000001,371.4 91.47500000000028,371.4" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="153.95000000000027,389.4 153.95000000000027,555.9 90.81249999999999,555.9" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="196.1875,537.9 196.1875,463.65 273.78750000000014,463.65 273.78750000000014,207.29594608411148 339.4459460841118,207.29594608411148" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="333.4342355224189,201.2842355224185 333.4342355224189,279.15 212.4000000000001,279.15 212.4000000000001,371.4 216.42500000000027,371.4" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="381.5943790540051,208.95562094599524 381.5943790540051,279.15 437.03750000000014,279.15 437.03750000000014,353.4" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="437.03750000000014,389.4 437.03750000000014,463.65 340.32500000000005,463.65 340.32500000000005,524.7777535225243 404.4097464774758,524.7777535225243" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="447.9963195691204,503.1088195691202 447.9963195691204,463.65 456.1875,463.65 456.1875,371.4 528.1125000000002,371.4" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="437.03750000000014,619.65 437.03750000000014,700.15 628.5100000000002,700.15" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="391.8280896465977,198.72191035340268 391.8280896465977,279.15 551.0350000000003,279.15 551.0350000000003,700.15 628.5100000000002,700.15" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="193.32130236348283,191.97869763651727 193.32130236348283,279.15 784.3350000000003,279.15 784.3350000000003,700.15 724.8600000000001,700.15" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="676.6850000000002,682.15 676.6850000000002,648.15 804.3350000000003,648.15 804.3350000000003,563.4237719048548 1437.5062719048549,563.4237719048548" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1437.8939243338411,563.8114243338412 1437.8939243338411,648.15 842.6350000000002,648.15 842.6350000000002,700.15 887.5725000000001,700.15" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="946.4725000000001,682.15 946.4725000000001,648.15 1107.0850000000003,648.15 1107.0850000000003,206.9582483055171 1050.0642516944831,206.9582483055171" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1005.5554911688578,199.78299116885754 1005.5554911688578,279.15 880.9350000000002,279.15 880.9350000000002,700.15 887.5725000000001,700.15" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1060.377647874307,196.64485212569315 1060.377647874307,279.15 1239.8850000000002,279.15 1239.8850000000002,353.4" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1239.8850000000002,389.4 1239.8850000000002,537.9" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1239.8850000000002,573.9 1239.8850000000002,676.65" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1239.8850000000002,723.65 1239.8850000000002,763.65" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1239.8850000000002,799.65 1239.8850000000002,857.65 1381.71,857.65" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1067.9542117125097,189.06828828749047 1067.9542117125097,279.15 1641.335,279.15 1641.335,353.4" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1641.335,389.4 1641.335,857.65 1499.5100000000002,857.65" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="997.918102235944,192.14560223594373 997.918102235944,279.15 667.6850000000002,279.15 667.6850000000002,353.4" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1019.5255566763632,213.75305667636292 1019.5255566763632,279.15 994.0100000000002,279.15 994.0100000000002,307.65" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="994.0100000000002,435.15 994.0100000000002,532.4" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="994.0100000000002,579.4 994.0100000000002,700.15 1005.3725000000001,700.15" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1505.1970429085818,608.1854570914182 1505.1970429085818,648.15 1513.96,648.15 1513.96,682.15" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1513.96,718.15 1513.96,743.65 1367.7725000000003,743.65 1367.7725000000003,781.65 1408.585,781.65" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1513.96,763.65 1513.96,743.65 1548.4975000000004,743.65 1548.4975000000004,700.15 1580.01,700.15" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1550.8948934795333,562.4876065204668 1550.8948934795333,648.15 2294.21,648.15 2294.21,682.15" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="2294.21,718.15 2294.21,763.65" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="2294.21,799.65 2294.21,839.65" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="2294.21,875.65 2294.21,915.65" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="2265.106410662444,985.446410662444 2265.106410662444,1043.05 2182.7100000000005,1043.05 2182.7100000000005,1071.55" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="2318.157998676811,990.6020013231889 2318.157998676811,1043.05 2367.4100000000003,1043.05 2367.4100000000003,1071.55" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1540.9862973085744,572.3962026914257 1540.9862973085744,648.15 1757.9850000000001,648.15 1757.9850000000001,682.15" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1547.2893948483627,566.0931051516372 1547.2893948483627,648.15 1978.4350000000002,648.15 1978.4350000000002,682.15" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<polyline points="1549.5374613112629,563.8450386887372 1549.5374613112629,648.15 2141.6850000000004,648.15 2141.6850000000004,682.15" fill="none" stroke="var(--_line)" stroke-width="0.75" marker-end="url(#arrowhead)" />
+<rect x="112.3500000000001" y="265.65" width="44.6" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="134.6500000000001" y="279.15" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Tidak</text>
+<rect x="190.10000000000008" y="265.65" width="44.6" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="212.4000000000001" y="279.15" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Tidak</text>
+<rect x="391.85750000000013" y="265.65" width="90.36" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="437.03750000000014" y="279.15" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Ya dengan 2FA</text>
+<rect x="433.8875" y="450.15" width="44.6" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="456.1875" y="463.65" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Tidak</text>
+<rect x="423.3175000000001" y="634.65" width="27.44" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="437.03750000000014" y="648.15" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Ya</text>
+<rect x="508.7150000000003" y="450.15" width="84.64" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="551.0350000000003" y="463.65" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Ya tanpa 2FA</text>
+<rect x="770.6150000000002" y="450.15" width="27.44" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="784.3350000000003" y="463.65" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Ya</text>
+<rect x="820.3350000000003" y="634.65" width="44.6" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="842.6350000000002" y="648.15" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Arsip</text>
+<rect x="830.0350000000002" y="450.15" width="101.8" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="880.9350000000002" y="463.65" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Cari dan Filter</text>
+<rect x="1214.7250000000001" y="265.65" width="50.32" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1239.8850000000002" y="279.15" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Tambah</text>
+<rect x="1599.015" y="265.65" width="84.64" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1641.335" y="279.15" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Lihat Detail</text>
+<rect x="625.3650000000001" y="265.65" width="84.64" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="667.6850000000002" y="279.15" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Unduh Berkas</text>
+<rect x="971.7100000000003" y="265.65" width="44.6" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="994.0100000000002" y="279.15" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Hapus</text>
+<rect x="980.2900000000002" y="450.15" width="27.44" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="994.0100000000002" y="463.65" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Ya</text>
+<rect x="1485.94" y="634.65" width="56.04" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1513.96" y="648.15" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Petugas</text>
+<rect x="2266.19" y="634.65" width="56.04" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="2294.21" y="648.15" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Laporan</text>
+<rect x="2166.1300000000006" y="1029.55" width="33.16" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="2182.7100000000005" y="1043.05" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">CSV</text>
+<rect x="2350.8300000000004" y="1029.55" width="33.16" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="2367.4100000000003" y="1043.05" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">PDF</text>
+<rect x="1727.105" y="634.65" width="61.760000000000005" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1757.9850000000001" y="648.15" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Kategori</text>
+<rect x="1947.555" y="634.65" width="61.760000000000005" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1978.4350000000002" y="648.15" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Settings</text>
+<rect x="2116.5250000000005" y="634.65" width="50.32" height="27" rx="4" ry="4" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="2141.6850000000004" y="648.15" text-anchor="middle" dy="0.35em" font-size="11" font-weight="400" fill="var(--_text-muted)">Logout</text>
+<rect x="40.000000000000085" y="40" width="189.3" height="36" rx="18" ry="18" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<polygon points="134.6500000000001,115.99999999999999 201.97500000000008,183.325 134.6500000000001,250.64999999999998 67.32500000000009,183.325" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="91.47500000000028" y="353.4" width="124.95" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="90.81249999999999" y="537.9" width="210.75000000000003" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<polygon points="361.35000000000036,137.45 407.22500000000036,183.325 361.35000000000036,229.2 315.47500000000036,183.325" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="345.96250000000015" y="353.4" width="182.15" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<polygon points="437.03750000000014,492.15 500.78750000000014,555.9 437.03750000000014,619.65 373.28750000000014,555.9" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="628.5100000000002" y="682.15" width="96.35000000000001" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<polygon points="1493.7325,492.15 1557.4825,555.9 1493.7325,619.65 1429.9825,555.9" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="887.5725000000001" y="682.15" width="117.80000000000001" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<polygon points="1031.3975000000003,141.02499999999998 1073.6975000000002,183.325 1031.3975000000003,225.625 989.0975000000003,183.325" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="1163.1100000000001" y="353.4" width="153.55" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="1138.0850000000003" y="537.9" width="203.60000000000002" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="1180.9850000000001" y="683.65" width="117.80000000000001" height="33" fill="var(--_node-fill)" stroke="none" />
+<line x1="1180.9850000000001" y1="683.65" x2="1180.9850000000001" y2="716.65" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<line x1="1298.785" y1="683.65" x2="1298.785" y2="716.65" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<ellipse cx="1239.8850000000002" cy="716.65" rx="58.900000000000006" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<ellipse cx="1239.8850000000002" cy="683.65" rx="58.900000000000006" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="1095.1850000000002" y="763.65" width="289.40000000000003" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="1381.71" y="839.65" width="117.80000000000001" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="1521.66" y="353.4" width="239.35000000000002" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="573.0350000000002" y="353.4" width="189.3" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<polygon points="994.0100000000002,307.65 1057.7600000000002,371.4 994.0100000000002,435.15 930.2600000000002,371.4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="902.9350000000002" y="539.4" width="182.15" height="33" fill="var(--_node-fill)" stroke="none" />
+<line x1="902.9350000000002" y1="539.4" x2="902.9350000000002" y2="572.4" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<line x1="1085.0850000000003" y1="539.4" x2="1085.0850000000003" y2="572.4" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<ellipse cx="994.0100000000002" cy="572.4" rx="91.075" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<ellipse cx="994.0100000000002" cy="539.4" rx="91.075" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="1447.91" y="682.15" width="132.10000000000002" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="1408.585" y="763.65" width="210.75000000000003" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="2203.135" y="682.15" width="182.15" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="2238.885" y="763.65" width="110.65" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="2160.235" y="839.65" width="267.95000000000005" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<polygon points="2294.21,915.65 2343.66,965.1 2294.21,1014.5500000000001 2244.76,965.1" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="2123.8100000000004" y="1071.55" width="117.80000000000001" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="2265.61" y="1071.55" width="203.60000000000002" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="1663.335" y="682.15" width="189.3" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="1876.6350000000002" y="682.15" width="203.60000000000002" height="36" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<rect x="2104.2350000000006" y="682.15" width="74.9" height="36" rx="18" ry="18" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+<text x="134.6500000000001" y="58" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Pengguna buka aplikasi</text>
+<text x="134.6500000000001" y="183.325" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Sudah login</text>
+<text x="153.95000000000027" y="371.4" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Halaman Login</text>
+<text x="196.1875" y="555.9" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Submit email dan password</text>
+<text x="361.35000000000036" y="183.325" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Valid</text>
+<text x="437.03750000000014" y="371.4" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Halaman 2FA Challenge</text>
+<text x="437.03750000000014" y="555.9" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Kode benar</text>
+<text x="676.6850000000002" y="700.15" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Dashboard</text>
+<text x="1493.7325" y="555.9" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Pilih Menu</text>
+<text x="946.4725000000001" y="700.15" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Daftar Arsip</text>
+<text x="1031.3975000000003" y="183.325" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Aksi</text>
+<text x="1239.8850000000002" y="371.4" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Form Tambah Arsip</text>
+<text x="1239.8850000000002" y="555.9" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Isi data dan upload file</text>
+<text x="1239.8850000000002" y="700.15" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Simpan ke DB</text>
+<text x="1239.8850000000002" y="781.65" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Hitung aktif_until dan inaktif_until</text>
+<text x="1440.6100000000001" y="857.65" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Detail Arsip</text>
+<text x="1641.335" y="371.4" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Refresh kategori dari tanggal</text>
+<text x="667.6850000000002" y="371.4" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Stream file ke browser</text>
+<text x="994.0100000000002" y="371.4" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Konfirmasi</text>
+<text x="994.0100000000002" y="555.9" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Hapus dan delete file</text>
+<text x="1513.96" y="700.15" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Daftar Petugas</text>
+<text x="1513.96" y="781.65" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Tambah Edit Hapus Petugas</text>
+<text x="2294.21" y="700.15" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Statistik dan Laporan</text>
+<text x="2294.21" y="781.65" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Pilih tahun</text>
+<text x="2294.21" y="857.65" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Lihat chart bulanan dan top surat</text>
+<text x="2294.21" y="965.1" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Export</text>
+<text x="2182.7100000000005" y="1089.55" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Download CSV</text>
+<text x="2367.4100000000003" y="1089.55" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Buka HTML PDF auto print</text>
+<text x="1757.9850000000001" y="700.15" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Panduan Kategori Arsip</text>
+<text x="1978.4350000000002" y="700.15" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Profil Keamanan Tampilan</text>
+<text x="2141.6850000000004" y="700.15" text-anchor="middle" dy="0.35em" font-size="13" font-weight="500" fill="var(--_text)">Keluar</text>
+</svg>

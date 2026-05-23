@@ -1,0 +1,44 @@
+flowchart TD
+    Start([Pengguna buka aplikasi]) --> AuthCheck{Sudah login}
+    AuthCheck -->|Tidak| Login[Halaman Login]
+    Login --> Submit[Submit email dan password]
+    Submit --> Verify{Valid}
+    Verify -->|Tidak| Login
+    Verify -->|Ya dengan 2FA| TwoFA[Halaman 2FA Challenge]
+    TwoFA --> TwoFAVerify{Kode benar}
+    TwoFAVerify -->|Tidak| TwoFA
+    TwoFAVerify -->|Ya| Dashboard
+    Verify -->|Ya tanpa 2FA| Dashboard
+    AuthCheck -->|Ya| Dashboard[Dasbor Beranda]
+
+    Dashboard --> Pilihan{Pilih Menu}
+
+    Pilihan -->|Arsip| ArsipList[Daftar Arsip]
+    ArsipList --> ArsipAksi{Aksi}
+    ArsipAksi -->|Cari dan Filter| ArsipList
+    ArsipAksi -->|Tambah| FormArsip[Form Tambah Arsip]
+    FormArsip --> IsiData[Isi data dan upload file]
+    IsiData --> SimpanArsip[(Simpan ke DB)]
+    SimpanArsip --> HitungLifecycle[Hitung aktif_until dan inaktif_until]
+    HitungLifecycle --> ArsipDetail[Detail Arsip]
+    ArsipAksi -->|Lihat Detail| RefreshKategori[Refresh kategori dari tanggal]
+    RefreshKategori --> ArsipDetail
+    ArsipAksi -->|Unduh Berkas| Download[Stream file ke browser]
+    ArsipAksi -->|Hapus| Confirm{Konfirmasi}
+    Confirm -->|Ya| HapusArsip[(Hapus dan delete file)]
+    HapusArsip --> ArsipList
+
+    Pilihan -->|Petugas| PetugasList[Daftar Petugas]
+    PetugasList --> PetugasCRUD[Tambah Edit Hapus Petugas]
+    PetugasCRUD --> PetugasList
+
+    Pilihan -->|Laporan| Laporan[Statistik dan Laporan]
+    Laporan --> PilihTahun[Pilih tahun]
+    PilihTahun --> ChartBulanan[Lihat chart bulanan dan top surat]
+    ChartBulanan --> Export{Export}
+    Export -->|CSV| CSV[Download CSV]
+    Export -->|PDF| PDF[Buka HTML PDF auto print]
+
+    Pilihan -->|Kategori| KategoriInfo[Panduan Kategori Arsip]
+    Pilihan -->|Settings| Profile[Profil Keamanan Tampilan]
+    Pilihan -->|Logout| Keluar([Keluar])
