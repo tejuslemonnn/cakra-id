@@ -31,7 +31,6 @@ class ArsipFactory extends Factory
         ];
 
         $kategori = $this->faker->randomElement(['Arsip Vital', 'Arsip Aktif', 'Arsip Inaktif']);
-        $status = 'Aktif';
         $tanggal = Carbon::instance($this->faker->dateTimeBetween('-3 years', 'now'));
         $nomorUrut = $this->faker->unique()->numberBetween(1, 9999);
 
@@ -39,7 +38,6 @@ class ArsipFactory extends Factory
             'nomor_arsip' => sprintf('ARK/%s/DS-%03d', $tanggal->format('Y'), $nomorUrut),
             'jenis' => $this->faker->randomElement($jenisList),
             'kategori' => $kategori,
-            'status' => $status,
             'pemohon_nama' => $this->faker->name(),
             'pemohon_nik' => $this->faker->numerify('351801##########'),
             'pemohon_telp' => $this->faker->numerify('08##-####-####'),
